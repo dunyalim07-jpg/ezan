@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ezan ve Ayet</title>
+<style>
+:root{--bg:#f3f7f4;--card:#fff;--text:#16261e;--muted:#5f7468;--line:#dfe8e2;--accent:#1f8f5f;--h1:#1f8f5f;--h2:#0f5c3c}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1511;--card:#17211b;--text:#e6f0ea;--muted:#8da598;--line:#25342b;--accent:#35c486;--h1:#14654a;--h2:#0a3a2a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Roboto,sans-serif;padding-top:max(env(safe-area-inset-top,0px),24px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:520px;margin:0 auto;padding:14px}
+h1{font-size:22px;margin:4px 0 10px}
+.row{display:flex;gap:8px}
+select{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px}
+.btn{border:0;background:var(--accent);color:#fff;padding:11px 14px;border-radius:12px;font-size:14px}
+.btn.o{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.hero{margin:12px 0;padding:20px 16px;border-radius:18px;color:#fff;text-align:center;background:linear-gradient(160deg,var(--h1),var(--h2))}
+.hero .l{opacity:.85;font-size:14px}.hero .cd{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0}.hero .s{opacity:.85;font-size:13px}
+.date{color:var(--muted);font-size:13px;text-align:center;margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.v{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);font-size:17px}
+.v:last-child{border:0}.v b{font-variant-numeric:tabular-nums}
+.v.next{background:color-mix(in srgb,var(--accent) 14%,transparent);font-weight:700}
+.v label{display:flex;gap:10px;align-items:center}
+.ay{padding:16px}.ay .t{font-size:17px;line-height:1.55}.ay .k{color:var(--accent);font-size:13px;margin-top:8px;font-weight:600}
+.ay .h{color:var(--muted);font-size:12px;margin-bottom:8px}
+.st{color:var(--muted);font-size:13px;margin:6px 2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.note{color:var(--muted);font-size:12px;margin:10px 2px 30px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🕌 Ezan ve Ayet</h1>
+<div class="row"><select id="city"></select></div>
+<div class="hero"><div class="l" id="nl">Yükleniyor</div><div class="cd" id="cd">--:--:--</div><div class="s" id="ns"></div></div>
+<div class="date" id="dt"></div>
+<div class="card" id="list"></div>
+<div class="card ay"><div class="h">Rastgele ayet</div><div class="t" id="vt"></div><div class="k" id="vk"></div><div class="btns"><button class="btn o" id="nv">Başka ayet</button></div></div>
+<div class="btns"><button class="btn" id="plan">Bildirimleri yenile</button><button class="btn o" id="exact">Tam zamanlı uyarı izni</button></div>
+<div class="st" id="st"></div>
+<p class="note">Her vakit girdiğinde bildirimle rastgele bir ayet meali gelir. Vakitler cihazda astronomik formülle hesaplanır (UTC+3); Diyanet takvimiyle birkaç dakika fark olabilir, ibadet için resmî takvimi esas al. Mealler kısa örneklerdir; resmî bir meal ile karşılaştır. Uyarılar en fazla 14 gün öncesinden planlanır, uygulamayı en az iki haftada bir aç. Ezan sesi yoktur.</p>
+</div>
+<script>
+// Kısa meal örnekleri. Resmî bir meal ile karşılaştırıp düzeltebilir, yeni ayet ekleyebilirsin.
+const AYETLER=[
+{k:"İnşirâh, 94/5-6",t:"Şüphesiz zorluğun yanında bir kolaylık vardır. Gerçekten, zorluğun yanında bir kolaylık daha vardır."},
+{k:"Bakara, 2/286",t:"Allah, kimseye gücünün yettiğinden fazlasını yüklemez."},
+{k:"Ra’d, 13/28",t:"Bilesiniz ki kalpler ancak Allah’ı anmakla huzur bulur."},
+{k:"Bakara, 2/152",t:"Siz beni anın, ben de sizi anayım. Bana şükredin, nankörlük etmeyin."},
+{k:"Bakara, 2/153",t:"Ey iman edenler! Sabır ve namazla yardım dileyin. Şüphesiz Allah sabredenlerle beraberdir."},
+{k:"Talâk, 65/3",t:"Kim Allah’a tevekkül ederse, O ona yeter."},
+{k:"Âl-i İmrân, 3/139",t:"Gevşemeyin, hüzünlenmeyin. Eğer gerçekten inanıyorsanız üstün olan sizsiniz."},
+{k:"Zümer, 39/53",t:"De ki: Ey kendi aleyhlerine haddi aşan kullarım! Allah’ın rahmetinden ümidinizi kesmeyin. Şüphesiz Allah bütün günahları bağışlar."},
+{k:"Ankebût, 29/45",t:"Şüphesiz namaz, hayasızlıktan ve kötülükten alıkoyar."},
+{k:"Mü’min, 40/60",t:"Rabbiniz şöyle buyurdu: Bana dua edin, size karşılık vereyim."},
+{k:"İbrâhîm, 14/7",t:"Andolsun, şükrederseniz size nimetimi artırırım."},
+{k:"Bakara, 2/186",t:"Kullarım sana beni sorduğunda bilsinler ki ben çok yakınım. Bana dua eden kimsenin duasına karşılık veririm."},
+{k:"Hucurât, 49/13",t:"Ey insanlar! Sizi bir erkek ve bir dişiden yarattık ve birbirinizi tanıyasınız diye sizi halklar ve kabileler yaptık. Allah katında en değerli olanınız, en çok sakınanınızdır."},
+{k:"Rahmân, 55/13",t:"O halde Rabbinizin hangi nimetlerini yalanlıyorsunuz?"},
+{k:"Bakara, 2/45",t:"Sabır ve namazla yardım dileyin."},
+{k:"Tâhâ, 20/14",t:"Şüphesiz ben Allah’ım; benden başka ilah yoktur. Bana kulluk et ve beni anmak için namaz kıl."},
+{k:"İhlâs, 112/1-4",t:"De ki: O, Allah’tır, bir tektir. Allah sameddir. O doğurmamış ve doğurulmamıştır. Hiçbir şey O’na denk değildir."},
+{k:"Duhâ, 93/3",t:"Rabbin seni terk etmedi ve sana darılmadı."}
+];
+
+</script>
+<script>
+const C=[["Adana",37.00,35.32],["Ankara",39.93,32.86],["Antalya",36.90,30.69],["Aydın",37.85,27.84],["Balıkesir",39.65,27.89],["Bursa",40.19,29.06],["Çanakkale",40.15,26.41],["Denizli",37.78,29.09],["Diyarbakır",37.91,40.24],["Edirne",41.68,26.56],["Erzurum",39.90,41.27],["Eskişehir",39.78,30.52],["Gaziantep",37.07,37.38],["Hatay",36.20,36.16],["Isparta",37.76,30.55],["İstanbul",41.01,28.98],["İzmir",38.42,27.14],["Kahramanmaraş",37.58,36.94],["Kayseri",38.73,35.49],["Kocaeli",40.77,29.94],["Konya",37.87,32.48],["Malatya",38.35,38.31],["Manisa",38.61,27.43],["Mardin",37.31,40.74],["Mersin",36.80,34.64],["Muğla",37.22,28.36],["Ordu",40.98,37.88],["Rize",41.02,40.52],["Sakarya",40.76,30.40],["Samsun",41.29,36.33],["Şanlıurfa",37.16,38.80],["Tekirdağ",40.98,27.51],["Trabzon",41.00,39.72],["Van",38.49,43.38],["Zonguldak",41.46,31.80]];
+const NM=["İmsak","Güneş","Öğle","İkindi","Akşam","Yatsı"],R=Math.PI/180;
+const sin=d=>Math.sin(d*R),cos=d=>Math.cos(d*R),tan=d=>Math.tan(d*R),asin=x=>Math.asin(x)/R,acos=x=>Math.acos(Math.max(-1,Math.min(1,x)))/R,at2=(y,x)=>Math.atan2(y,x)/R,acot=x=>Math.atan(1/x)/R;
+const fix=(a,b)=>{a-=b*Math.floor(a/b);return a<0?a+b:a};
+function julian(y,m,d){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function sun(jd){const D=jd-2451545,g=fix(357.529+.98560028*D,360),q=fix(280.459+.98564736*D,360),L=fix(q+1.915*sin(g)+.02*sin(2*g),360),e=23.439-3.6e-7*D,RA=fix(at2(cos(e)*sin(L),cos(L)),360)/15;return{dec:asin(sin(e)*sin(L)),eq:q/15-fix(RA,24)}}
+function calc(y,m,d,lat,lng){
+const jd=julian(y,m,d)-lng/360;let t=[5,6,12,15,18,19];
+for(let i=0;i<2;i++){
+const S=h=>sun(jd+h/24),mid=h=>fix(12-S(h).eq,24);
+const ang=(a,h,ccw)=>{const s=S(h),T=acos((-sin(a)-sin(s.dec)*sin(lat))/(cos(s.dec)*cos(lat)))/15;return mid(h)+(ccw?-T:T)};
+const asr=-acot(1+tan(Math.abs(lat-S(t[3]).dec)));
+t=[ang(18,t[0],1),ang(.833,t[1],1),mid(t[2]),ang(asr,t[3],0),ang(.833,t[4],0),ang(17,t[5],0)]}
+const adj=[0,-7,5,4,7,0];
+return t.map((h,i)=>Math.round((h+3-lng/15)*60+adj[i]))}
+const f=m=>String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const $=id=>document.getElementById(id),rnd=()=>AYETLER[Math.floor(Math.random()*AYETLER.length)];
+let ci=C.findIndex(c=>c[0]==="Mersin"),on=[1,1,1,1,1,1];
+try{const s=localStorage.getItem("ec");if(s!==null&&C[+s])ci=+s;const o=JSON.parse(localStorage.getItem("on")||"null");if(Array.isArray(o)&&o.length===6)on=o}catch(e){}
+const place=()=>({n:C[ci][0],lat:C[ci][1],lng:C[ci][2]});
+$("city").innerHTML=C.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join("");$("city").value=ci;
+const save=()=>{try{localStorage.setItem("ec",ci);localStorage.setItem("on",JSON.stringify(on))}catch(e){}};
+function showVerse(){const v=rnd();$("vt").textContent=v.t;$("vk").textContent="— "+v.k}
+const LN=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
+const say=t=>$("st").textContent=t;
+async function plan(){
+const L=LN();if(!L){say("Bildirimler yalnızca telefondaki uygulamada çalışır.");return}
+try{
+const p=await L.requestPermissions();if(p.display!=="granted"){say("Bildirim izni verilmedi. Telefon ayarlarından izin ver.");return}
+try{await L.createChannel({id:"vakit",name:"Namaz vakitleri",importance:4,vibration:true})}catch(e){}
+const pend=await L.getPending();if(pend.notifications&&pend.notifications.length)await L.cancel({notifications:pend.notifications});
+const pl=place(),n=new Date(Date.now()+3*36e5),y=n.getUTCFullYear(),m=n.getUTCMonth()+1,dd=n.getUTCDate(),list=[];
+for(let d=0;d<14;d++){
+const day=new Date(Date.UTC(y,m-1,dd+d)),T=calc(day.getUTCFullYear(),day.getUTCMonth()+1,day.getUTCDate(),pl.lat,pl.lng),mid=day.getTime()-3*36e5;
+T.forEach((min,i)=>{const at=mid+min*6e4;if(!on[i]||at<=Date.now()+5000)return;const v=rnd();
+list.push({id:d*10+i+1,title:"Vakit girdi: "+NM[i]+" ("+pl.n+")",body:v.t,largeBody:v.t+"\n— "+v.k,schedule:{at:new Date(at),allowWhileIdle:true},channelId:"vakit"})})}
+if(list.length)await L.schedule({notifications:list});
+say(list.length+" bildirim planlandı (14 gün).")
+}catch(e){say("Planlama hatası: "+(e&&e.message?e.message:e))}}
+$("plan").onclick=plan;
+$("exact").onclick=async()=>{const L=LN();if(!L){say("Bu düğme sadece telefondaki uygulamada çalışır.");return}try{const r=await L.checkExactNotificationSetting();if(r.exact_alarm==="granted"){say("Tam zamanlı uyarı izni zaten verilmiş.")}else{await L.changeExactNotificationSetting()}}catch(e){say("Bu cihazda ek izin gerekmiyor.")}};
+$("nv").onclick=showVerse;
+$("city").onchange=()=>{ci=+$("city").value;save();plan()};
+function render(){
+const pl=place(),n=new Date(Date.now()+3*36e5),y=n.getUTCFullYear(),m=n.getUTCMonth()+1,d=n.getUTCDate();
+const T=calc(y,m,d,pl.lat,pl.lng),nx=new Date(Date.UTC(y,m-1,d+1)),T2=calc(nx.getUTCFullYear(),nx.getUTCMonth()+1,nx.getUTCDate(),pl.lat,pl.lng);
+const now=n.getUTCHours()*60+n.getUTCMinutes()+n.getUTCSeconds()/60;
+const ni=T.findIndex(x=>x>now),target=ni<0?T2[0]+1440:T[ni];
+const sec=Math.max(0,Math.round((target-now)*60)),h=Math.floor(sec/3600),mi=Math.floor(sec%3600/60),s=sec%60;
+$("nl").textContent=(ni<0?NM[0]:NM[ni])+" vaktine kalan";
+$("cd").textContent=[h,mi,s].map(x=>String(x).padStart(2,"0")).join(":");
+$("ns").textContent=pl.n+" · "+f(ni<0?T2[0]:T[ni]);
+$("dt").textContent=n.toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+const act=document.activeElement&&document.activeElement.type==="checkbox";
+if(!act)$("list").innerHTML=T.map((x,i)=>`<div class="v${i===ni||(ni<0&&i===0)?" next":""}"><label><input type="checkbox" data-i="${i}" ${on[i]?"checked":""}> ${NM[i]}</label><b>${f(x)}</b></div>`).join("")}
+$("list").addEventListener("change",e=>{const i=e.target.dataset.i;if(i===undefined)return;on[+i]=e.target.checked?1:0;save();plan()});
+render();setInterval(render,1000);showVerse();setTimeout(plan,800);
+</script>
+</body>
+</html>
