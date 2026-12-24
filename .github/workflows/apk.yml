@@ -27,6 +27,19 @@ jobs:
         run: |
           F=android/app/src/main/AndroidManifest.xml
           sed -i 's#</manifest>#    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n</manifest>#' $F
+      - name: Ezan sesini hazırla
+        run: |
+          S=$(ls *.mp3 *.wav *.m4a *.ogg *.aac 2>/dev/null | head -1 || true)
+          if [ -n "$S" ]; then
+            echo "Ses dosyası: $S"
+            sudo apt-get update -y
+            sudo apt-get install -y ffmpeg
+            mkdir -p android/app/src/main/res/raw
+            ffmpeg -y -i "$S" -t 10 -af "afade=t=out:st=9:d=1" -c:a libvorbis android/app/src/main/res/raw/ezan.ogg
+            sed -i 's/const EZAN_SES=false;/const EZAN_SES=true;/' www/index.html
+          else
+            echo "Ses dosyası yok, varsayılan bildirim sesi kullanılacak."
+          fi
       - run: npx cap sync android
       - name: Lisansları kabul et
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
