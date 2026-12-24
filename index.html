@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ezan ve Ayet</title>
+<meta name="claude:search" content="Namaz vakitlerini, sıradaki vakte kalan süreyi ve vakit girince rastgele ayet bildirimi gösteren ezan uygulaması. Öğrenelim bölümünde üç şıklı İslam bilgi soruları, önemli camiler ve dini günler yer alır.">
 <style>
 :root{--bg:#f3f7f4;--card:#fff;--text:#16261e;--muted:#5f7468;--line:#dfe8e2;--accent:#1f8f5f;--h1:#1f8f5f;--h2:#0f5c3c}
 @media (prefers-color-scheme:dark){:root{--bg:#0e1511;--card:#17211b;--text:#e6f0ea;--muted:#8da598;--line:#25342b;--accent:#35c486;--h1:#14654a;--h2:#0a3a2a}}
@@ -36,11 +37,27 @@ input[type=search],select{width:100%;padding:12px;border-radius:12px;border:1px 
 .cams{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .cm{text-align:center;font-size:12px;line-height:1.3}.cm svg{width:100%;height:auto;border-radius:10px;display:block;margin-bottom:4px}.cm small{color:var(--muted);display:block}
 .note{color:var(--muted);font-size:12px;margin:10px 2px 30px;line-height:1.5}
+.op{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px}
+.op.ok{background:#1f9d55;color:#fff;border-color:#1f9d55}.op.no{background:#d64545;color:#fff;border-color:#d64545}
+.op.ok,.op.no{animation:fl .45s 3}@keyframes fl{50%{opacity:.55}}
+.mrow{display:grid;grid-template-columns:1fr 2fr;gap:10px;align-items:start}
+.sm{padding:6px 8px;font-size:12px;margin-top:6px;width:100%}
+.dg{font-size:13px;line-height:1.55}.dg>div:first-child{margin-bottom:4px}
+.cm{cursor:pointer}
+#mdl{position:fixed;inset:0;background:#0008;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+#mdl[hidden]{display:none}
+.sheet{background:var(--card);color:var(--text);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:80vh;overflow:auto}
+.sh{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:8px}
+.sh button{border:0;background:var(--line);color:var(--text);width:36px;height:36px;border-radius:50%;font-size:16px}
+.mi{width:100px;margin:0 auto 8px}.mi svg{width:100%;height:auto;border-radius:10px}
+.sheet p{margin:6px 0;font-size:14px;line-height:1.5}.src{color:var(--muted);font-size:12px}.src a{color:var(--accent)}
+.dg div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dg{cursor:pointer}
+.big .op{padding:17px 14px;font-size:17px;margin:10px 0}.big .t{font-size:20px;line-height:1.5;margin-bottom:6px}.big .st{font-size:15px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="tabs"><button class="tab on" id="tb1">Ana Sayfa</button><button class="tab" id="tb2">Ayarlar</button></div>
+<div class="tabs"><button class="tab on" id="tb1">Ana Sayfa</button><button class="tab" id="tb3">Öğrenelim</button><button class="tab" id="tb2">Ayarlar</button></div>
 
 <div id="p1">
 <h1>🕌 Ezan ve Ayet</h1>
@@ -51,22 +68,26 @@ input[type=search],select{width:100%;padding:12px;border-radius:12px;border:1px 
 <div class="date" id="dt"></div>
 <div class="card" id="list"></div>
 <div class="card ay"><div class="h">Kuran-ı Kerim Ayet Bölümü</div><div class="t" id="vt"></div><div class="k" id="vk"></div><div class="btns"><button class="btn o" id="nv">Başka ayet</button></div></div>
-<div class="card pad"><h2>Önemli Camiler</h2><div class="cams" id="cams"></div><div class="btns"><button class="btn o" id="nc">Başka camiler</button></div><div class="st">Resimler, camilerin sadeleştirilmiş çizimleridir.</div></div>
+<div class="card pad"><h2>Önemli Camiler</h2><div class="mrow"><div><div id="cams"></div><button class="btn o sm" id="nc">Başka cami</button></div><div class="dg" id="dgb"><div id="dg"></div></div></div><div class="st">Resme dokununca bilgi açılır. Resimler sadeleştirilmiş çizimlerdir.</div></div>
 <p class="note">Vakitler cihazda astronomik formülle hesaplanır (UTC+3); Diyanet takvimiyle birkaç dakika fark olabilir, ibadet için resmî takvimi esas al. Mealler kısa örneklerdir; resmî bir meal ile karşılaştır. Uyarılar en fazla 30 gün öncesinden planlanır, uygulamayı en az ayda bir aç.</p>
 </div>
+
+<div id="p3" hidden><h1>📚 Öğrenelim</h1><div class="card ay big"><div class="t" id="qt"></div><div id="qo"></div><div class="st" id="qs"></div></div></div>
 
 <div id="p2" hidden>
 <h1>⚙️ Ayarlar</h1>
 <div class="card pad"><h2>Bildirim gelecek vakitler</h2></div>
 <div class="card" id="vkl" style="margin-top:-12px"></div>
 <div class="card pad"><h2>Bildirim sesi</h2>
-<select id="snd"><option value="ezan">Ezan sesi (10 sn)</option><option value="varsayilan">Telefonun varsayılan sesi</option></select>
+<select id="snd"><option value="ezan">Ezan sesi</option><option value="varsayilan">Telefonun varsayılan sesi</option></select>
 <div class="st" id="sndn"></div></div>
+<div class="card pad"><h2>Hicrî takvim ayarı</h2><select id="hof"><option value="-1">1 gün geri</option><option value="0">Hesaplanan tarih</option><option value="1">1 gün ileri</option></select><div class="st">Dini gün tarihleri hesaplanır. Diyanet takvimiyle bir gün fark görürsen buradan ayarla.</div></div>
 <div class="btns"><button class="btn" id="plan">Bildirimleri yenile</button><button class="btn o" id="exact">Tam zamanlı uyarı izni</button><button class="btn o" id="test">Test bildirimi (5 sn)</button></div>
 <div class="st" id="st"></div>
 <p class="note">Uygulama kapalıyken de uyarılar gelir. Gelmezse telefonda Ayarlar &gt; Uygulamalar &gt; Ezan ve Ayet &gt; Pil bölümünden kısıtlamayı kaldır ve yukarıdaki tam zamanlı uyarı iznini ver.</p>
 </div>
 </div>
+<div id="mdl" hidden><div class="sheet"><div class="sh"><b id="mt"></b><button id="mx" aria-label="Kapat">✕</button></div><div id="mb"></div></div></div>
 <script>
 const EZAN_SES=false;
 const AYETLER=[
@@ -124,8 +145,8 @@ const save=()=>{try{localStorage.setItem("cn",C[ci][0]);localStorage.setItem("on
 const place=()=>({n:C[ci][0],lat:C[ci][1],lng:C[ci][2]});
 const say=t=>$("st").textContent=t;
 let pt;const later=()=>{clearTimeout(pt);pt=setTimeout(plan,700)};
-function tab(n){$("p1").hidden=n!==1;$("p2").hidden=n!==2;$("tb1").classList.toggle("on",n===1);$("tb2").classList.toggle("on",n===2);window.scrollTo(0,0)}
-$("tb1").onclick=()=>tab(1);$("tb2").onclick=()=>tab(2);
+function tab(n){[1,2,3].forEach(i=>{$("p"+i).hidden=n!==i;$("tb"+i).classList.toggle("on",n===i)});window.scrollTo(0,0)}
+$("tb1").onclick=()=>tab(1);$("tb2").onclick=()=>tab(2);$("tb3").onclick=()=>tab(3);
 function selTxt(){$("csel").textContent="Seçili şehir: "+C[ci][0]}
 $("cs").oninput=()=>{const q=norm($("cs").value.trim());if(!q){$("cr").innerHTML="";return}
 const r=C.map((c,i)=>[c[0],i]).filter(x=>norm(x[0]).includes(q)).slice(0,8);
@@ -149,7 +170,61 @@ for(let x=55;x<=145;x+=18)s+=`<rect x="${x-4}" y="78" width="8" height="16" rx="
 if(c.r)s+=dome(100,68,c.r,c.d);
 if(c.kaabe)s+=`<rect x="84" y="66" width="32" height="32" fill="#151515"/><rect x="84" y="74" width="32" height="4" fill="#d4a017"/>`;
 return s+"</svg>"}
-function showCams(){const a=CAMILER.slice().sort(()=>Math.random()-.5).slice(0,3);$("cams").innerHTML=a.map(c=>`<div class="cm">${camiSvg(c)}<b>${c.n}</b><small>${c.s}</small></div>`).join("")}
+const BILGI={
+"Mescid-i Haram":["Mekke, Suudi Arabistan","Kâbe’yi çevreleyen mescit; kesin yapım tarihi bilinmiyor, yüzyıllar boyunca genişletildi.","630’da Mekke’nin fethinde Kâbe putlardan temizlendi. Hac ve umre burada yapılır."],
+"Mescid-i Nebevî":["Medine, Suudi Arabistan","Hicretin ardından 622’de Hz. Muhammed döneminde yapıldı.","İlk İslam toplumunun merkezi oldu; Hz. Peygamber’in kabri mescidin içindedir."],
+"Mescid-i Aksâ":["Kudüs","Emevîler döneminde 7. yüzyıl sonu – 8. yüzyıl başında inşa edildi.","İlk kıble olarak bilinir ve İsrâ olayıyla anılır. 1187’de Selahaddin Eyyûbî Kudüs’ü fethetti."],
+"Sultanahmet Camii":["İstanbul, Türkiye","1609–1616 arasında Mimar Sedefkâr Mehmed Ağa tarafından I. Ahmed için yapıldı.","İznik çinileri nedeniyle “Mavi Cami” denir; altı minaresi vardır."],
+"Süleymaniye Camii":["İstanbul, Türkiye","1550–1557 arasında Mimar Sinan tarafından Kanunî Sultan Süleyman için yapıldı.","Sinan’ın “kalfalık eseri” sayılır; külliyesiyle dönemin en büyük yapı topluluklarındandır."],
+"Selimiye Camii":["Edirne, Türkiye","1568–1575 arasında Mimar Sinan tarafından II. Selim için yapıldı.","Sinan’ın “ustalık eseri” kabul edilir; 2011’de UNESCO Dünya Mirası Listesi’ne alındı."],
+"Ayasofya-i Kebir":["İstanbul, Türkiye","532–537 arasında Bizans İmparatoru I. Justinianus döneminde kilise olarak yapıldı.","1453’te fetihle camiye çevrildi, 1934’te müze oldu, 2020’de yeniden ibadete açıldı."],
+"Kocatepe Camii":["Ankara, Türkiye","Temeli 1967’de atıldı, 1987’de ibadete açıldı.","Türkiye’nin en büyük camilerinden biridir ve Ankara’nın simgelerindendir."]};
+let cm=null;
+function showCams(){let c;do{c=CAMILER[Math.floor(Math.random()*CAMILER.length)]}while(c===cm);cm=c;$("cams").innerHTML=`<div class="cm" id="cmc">${camiSvg(c)}<b>${c.n}</b><small>${c.s}</small></div>`;$("cmc").onclick=()=>openCami(c)}
+function openCami(c){const b=BILGI[c.n];$("mt").textContent=c.n;$("mb").innerHTML=`<div class="mi">${camiSvg(c)}</div><p><b>📍 Yer:</b> ${b[0]}</p><p><b>🏗️ Yapım:</b> ${b[1]}</p><p><b>📜 Tarihî bilgi:</b> ${b[2]}</p><p class="src">Ayrıntı için: <a href="https://tr.wikipedia.org/w/index.php?search=${encodeURIComponent(c.n)}" target="_blank" rel="noopener">Vikipedi</a></p>`;$("mdl").hidden=false}
+$("mx").onclick=()=>{$("mdl").hidden=true};$("mdl").onclick=e=>{if(e.target.id==="mdl")$("mdl").hidden=true};
+const AY=["Muharrem","Safer","Rebiülevvel","Rebiülahir","Cemaziyelevvel","Cemaziyelahir","Recep","Şaban","Ramazan","Şevval","Zilkade","Zilhicce"];
+const OL=[["Hicrî yılbaşı",1,1,"1 Muharrem"],["Aşure Günü",1,10,"10 Muharrem"],["Mevlid Kandili (gecesi)",3,11,"11/12 Rebiülevvel"],["Miraç Kandili (gecesi)",7,26,"26/27 Recep"],["Berat Kandili (gecesi)",8,14,"14/15 Şaban"],["Ramazan başlangıcı",9,1,"1 Ramazan"],["Kadir Gecesi",9,26,"26/27 Ramazan"],["Ramazan Bayramı",10,1,"1–3 Şevval"],["Kurban Bayramı",12,10,"10–13 Zilhicce"]];
+let HF=null,hof=0,dgL=[],dgI=0;
+try{HF=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric",timeZone:"UTC"})}catch(e){}
+try{hof=+(localStorage.getItem("hof")||0)}catch(e){}
+function hij(t){const p=HF.formatToParts(new Date(t)),g=k=>+p.find(x=>x.type===k).value;return[g("month"),g("day")]}
+function buildDg(){dgL=[];
+if(HF){try{const n=new Date(Date.now()+3*36e5),base=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),12);
+OL.forEach(o=>{for(let i=0;i<400;i++){const t=base+i*864e5,h=hij(t-hof*864e5);if(h[0]===o[1]&&h[1]===o[2]){dgL.push({n:o[0],h:o[3],t,i});break}}});
+dgL.sort((a,b)=>a.t-b.t)}catch(e){dgL=[]}}
+drawDg()}
+function drawDg(){
+if(!dgL.length){$("dg").innerHTML="<div>Takvim bilgisi bu cihazda yok.</div>";return}
+const o=dgL[dgI%dgL.length],ds=new Date(o.t).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",weekday:"long",timeZone:"UTC"});
+$("dg").innerHTML=`<div><b>${o.n}</b></div><div>Hicrî: ${o.h} · ${o.i===0?"bugün":o.i+" gün"}</div><div>${ds}</div>`}
+$("hof").value=hof;$("hof").onchange=()=>{hof=+$("hof").value;try{localStorage.setItem("hof",hof)}catch(e){}dgI=0;buildDg()};
+$("dgb").onclick=()=>{dgI++;drawDg()};
+setInterval(()=>{dgI++;drawDg()},5000);setInterval(buildDg,36e5);
+// Soru bankası: [soru, doğru cevap, yanlış 1, yanlış 2]. 200 soruya kadar eklenebilir.
+const SORULAR=[
+["İslam’ın şartı kaç tanedir?","5","4","6"],["Kur’an-ı Kerim kaç sûreden oluşur?","114","99","120"],["Kur’an’ın ilk inen ayetleri hangi sûrede yer alır?","Alak","Fâtiha","Bakara"],
+["Hz. Muhammed (s.a.v.) hangi şehirde doğmuştur?","Mekke","Medine","Taif"],["Hicret hangi şehre yapılmıştır?","Medine","Taif","Kudüs"],["Günde kaç vakit farz namaz vardır?","5","3","6"],
+["Ramazan ayında hangi ibadet yapılır?","Oruç","Hac","Zekât"],["Müslümanların namazda yöneldiği yer neresidir?","Kâbe","Mescid-i Aksâ","Mescid-i Nebevî"],
+["Kur’an’ın en uzun sûresi hangisidir?","Bakara","Fâtiha","Yâsîn"],["Kur’an’ın en kısa sûresi hangisidir?","Kevser","Fâtiha","Yâsîn"],["Hac ibadeti hangi ayda yapılır?","Zilhicce","Ramazan","Muharrem"],
+["Zengin müslümanların her yıl vermesi farz olan mali ibadet hangisidir?","Zekât","Teravih","Umre"],["Peygamberimizin annesinin adı nedir?","Âmine","Hatice","Fâtıma"],
+["Peygamberimizin ilk eşi kimdir?","Hz. Hatice","Hz. Âişe","Hz. Zeynep"],["İlk halife kimdir?","Hz. Ebû Bekir","Hz. Ömer","Hz. Ali"],["Dört büyük halifenin sonuncusu kimdir?","Hz. Ali","Hz. Osman","Hz. Ömer"],
+["İslam’ın ilk müezzini kimdir?","Hz. Bilâl","Hz. Ömer","Hz. Enes"],["Kur’an-ı Kerim hangi dilde indirilmiştir?","Arapça","İbranice","Süryanice"],["Vahiy getiren melek hangisidir?","Cebrâil","Mîkâil","İsrâfil"],
+["Sûr’a üfleyecek melek hangisidir?","İsrâfil","Mîkâil","Azrâil"],["Ruhları almakla görevli melek hangisidir?","Azrâil","Cebrâil","Mîkâil"],["Müslümanların ilk kıblesi neresidir?","Mescid-i Aksâ","Kâbe","Mescid-i Nebevî"],
+["Cuma günü öğle vaktinde cemaatle kılınan farz namaz hangisidir?","Cuma namazı","Teravih","Vitir"],["Teravih namazı hangi ayda kılınır?","Ramazan","Şaban","Recep"],["Kurban Bayramı hangi ayda kutlanır?","Zilhicce","Şevval","Muharrem"],
+["Ramazan Bayramı hangi ayda kutlanır?","Şevval","Zilhicce","Safer"],["Abdestin farzlarından biri hangisidir?","Yüzü yıkamak","Saçı taramak","Ayakkabıyı çıkarmak"],["Fâtiha sûresi kaç ayettir?","7","5","9"],
+["Peygamberimiz kaç yaşında peygamber olmuştur?","40","25","63"],["Peygamberimiz hangi şehirde vefat etmiştir?","Medine","Mekke","Taif"],["Peygamberimiz İsrâ olayında Mescid-i Haram’dan hangi mescide götürülmüştür?","Mescid-i Aksâ","Kuba Mescidi","Mescid-i Nebevî"],
+["İstanbul’u fetheden padişah kimdir?","Fâtih Sultan Mehmed","Yavuz Sultan Selim","Kanunî Sultan Süleyman"],["Kur’an kaç cüzden oluşur?","30","60","114"],["Besmele hangi sûrenin başında yazılmaz?","Tevbe","Fâtiha","Yâsîn"],
+["İlk insan ve ilk peygamber kimdir?","Hz. Âdem","Hz. Nuh","Hz. İbrahim"],["Kâbe’yi oğlu İsmâil ile yükselttiği kabul edilen peygamber kimdir?","Hz. İbrahim","Hz. Nuh","Hz. Mûsâ"],
+["Tufan’da gemi yapan peygamber kimdir?","Hz. Nuh","Hz. Mûsâ","Hz. İsâ"],["Zebur hangi peygambere verilmiştir?","Hz. Dâvûd","Hz. Mûsâ","Hz. İsâ"],["Allah’ın güzel isimlerine ne denir?","Esmâ-i Hüsnâ","Kelime-i Tevhid","Salavat"],
+["Orucun başlangıç vakti hangisidir?","İmsak","Öğle","İkindi"],["Oruç hangi vakitte açılır?","Akşam","İkindi","Yatsı"],["Safâ ile Merve arasında gidip gelmeye ne denir?","Sa’y","Tavaf","Vakfe"]
+];
+let qs=[],skD=0,skT=0;
+function nextQ(){if(!qs.length)qs=SORULAR.map((_,i)=>i).sort(()=>Math.random()-.5);const q=SORULAR[qs.pop()],o=[[q[1],1],[q[2],0],[q[3],0]].sort(()=>Math.random()-.5);
+$("qt").textContent=q[0];$("qo").innerHTML=o.map(x=>`<button class="op" data-c="${x[1]}">${x[0]}</button>`).join("");delete $("qo").dataset.l;$("qs").textContent="Doğru: "+skD+" / "+skT}
+$("qo").onclick=e=>{const b=e.target.closest(".op");if(!b||$("qo").dataset.l)return;$("qo").dataset.l=1;skT++;const ok=b.dataset.c==="1";
+if(ok){skD++;b.classList.add("ok")}else{b.classList.add("no");$("qo").querySelector('[data-c="1"]').classList.add("ok")}
+$("qs").textContent=(ok?"Doğru! ":"Yanlış. ")+"Doğru: "+skD+" / "+skT;setTimeout(nextQ,ok?1500:2600)};
 $("nc").onclick=showCams;
 const LN=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
 const chan=()=>snd==="ezan"&&EZAN_SES?"vakit_ezan":"vakit_varsayilan";
@@ -184,7 +259,7 @@ $("cd").textContent=[h,mi,s].map(x=>String(x).padStart(2,"0")).join(":");
 $("ns").textContent=pl.n+" · "+f(ni<0?T2[0]:T[ni]);
 $("dt").textContent=n.toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
 $("list").innerHTML=T.map((x,i)=>`<div class="v${i===ni||(ni<0&&i===0)?" next":""}"><span>${NM[i]}</span><b>${f(x)}</b></div>`).join("")}
-render();setInterval(render,1000);showVerse();showCams();setTimeout(plan,800);
+render();setInterval(render,1000);showVerse();showCams();buildDg();nextQ();setTimeout(plan,800);
 </script>
 </body>
 </html>
