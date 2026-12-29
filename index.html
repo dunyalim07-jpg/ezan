@@ -53,29 +53,113 @@ input[type=search],select{width:100%;padding:12px;border-radius:12px;border:1px 
 .sheet p{margin:6px 0;font-size:14px;line-height:1.5}.src{color:var(--muted);font-size:12px}.src a{color:var(--accent)}
 .dg div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dg{cursor:pointer}
 .big .op{padding:17px 14px;font-size:17px;margin:10px 0}.big .t{font-size:20px;line-height:1.5;margin-bottom:6px}.big .st{font-size:15px}
-</style>
+.tab{font-size:13px;padding:11px 2px}
+.dbtn{display:block;text-align:center;text-decoration:none;font-size:17px;padding:15px;border-radius:14px;margin:12px 0 4px}.dbtn.off{background:var(--line);color:var(--muted);pointer-events:none}
+.sbt{display:flex;gap:6px;margin:0 0 10px}.sbt button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:14px}.sbt button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+details.pz{padding:0}.pz summary{padding:15px 16px;font-size:17px;cursor:pointer;display:flex;justify-content:space-between}.pz summary span{color:var(--accent);font-size:14px}
+.pzb{padding:0 14px 14px}.kz{margin:8px 0}.kz>b{font-size:14px;color:var(--accent)}
+.strip{display:flex;gap:4px;overflow-x:auto;padding:6px 0 4px;align-items:flex-end}
+.stp{flex:none;width:72px;text-align:center;font-size:11px}.stp svg{width:72px;height:60px;color:var(--text);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:8px}
+.dv{flex:none;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;color:var(--muted);padding:0 2px}
+.pzb ul{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.55}
+.tier{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.tier:last-child{border:0}.tier span{color:var(--muted);font-size:13px}
+[dir=rtl] .st,[dir=rtl] .v{text-align:right}
+.tab{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;padding:6px 0}.tab .ic{font-size:21px;line-height:1.1}
+.res button.on{background:var(--accent);color:#fff}
+.ar{font-size:24px;line-height:2;text-align:right;margin:8px 0}.sm2{padding:7px 10px;font-size:12px}
+.zbtn{width:190px;height:190px;border-radius:50%;border:0;background:linear-gradient(160deg,var(--h1),var(--h2));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:14px auto;box-shadow:0 6px 18px #0003}.zbtn span{font-size:58px;font-weight:700;font-variant-numeric:tabular-nums}.zbtn small{font-size:13px;opacity:.85}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.zr{display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0}.zr span{width:98px}.zr .bar{flex:1}
+.kbr{display:grid;grid-template-columns:1fr 2fr;gap:10px;align-items:center}.kbr svg{width:100%;height:auto}
+/* TEMA: açık, temiz */
+:root{--bg:#f1f4f2;--card:#fff;--text:#16231f;--muted:#6b7a74;--line:#e3e9e6;--accent:#1f8f5f;color-scheme:light}
+body{background:var(--bg);min-height:100vh}
+select option{color:#111;background:#fff}
+.tabs{overflow-x:auto;background:var(--bg)}.tab{flex:0 0 auto;min-width:70px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px}.tab .ic{font-size:21px;line-height:1.1}
+.sbt{flex-wrap:wrap}.sbt button{flex:1 1 45%}
+.hd{background:linear-gradient(160deg,#16396b,#0d2347);color:#fff;border-radius:22px;padding:16px;margin:8px 0 12px}
+.hdt{display:flex;justify-content:space-between;align-items:flex-start}.hds{font-size:12px;opacity:.85}.hdn{font-size:22px;font-weight:700;margin:2px 0}.loc{cursor:pointer}
+.hdi{background:rgba(255,255,255,.12);border-radius:16px;padding:12px 14px;margin-top:12px}
+.hl{color:#f2c46a;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}.hc{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0 8px}
+.pl{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}.pl .v{flex-direction:column;align-items:flex-start;padding:4px 0;border:0;font-size:11px;gap:3px;background:none}.pl .v b{font-size:13px}.pl .v.next{color:#f2c46a;background:none}
+.ayh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.bdg{background:#dff3e8;color:#1f7a4f;border-radius:999px;font-size:12px;padding:3px 10px}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}.qa button{background:none;border:0;color:var(--text);font-size:12px;font-weight:600;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:6px}.qa svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:10px 0 4px}.gl b{color:var(--text);font-size:15px}.bar.g{height:9px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal div{padding:5px 0;border-radius:8px;font-size:15px;line-height:1.15}.cal small{display:block;font-size:10px;color:var(--muted)}.cal .h{font-size:11px;color:var(--muted)}.cal .td{background:var(--accent);color:#fff}.cal .td small{color:#fff}.cal .ev{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px}.calh b{text-align:center;font-size:14px}
+.er{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.er:last-child{border:0}.er small{display:block;color:var(--muted)}.er.td2{background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:8px;padding-left:6px}
+.tel{background:#fff7e0;border:1px solid #f0d48a;color:#6b4e00;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.5;margin-bottom:12px}
+</style></style>
 </head>
 <body>
 <div class="wrap">
-<div class="tabs"><button class="tab on" id="tb1">Ana Sayfa</button><button class="tab" id="tb3">Öğrenelim</button><button class="tab" id="tb2">Ayarlar</button></div>
+<div class="tabs"><button class="tab on" id="tb1"><span class="ic">🏠</span><span>Ana Sayfa</span></button><button class="tab" id="tb3"><span class="ic">📚</span><span>Öğrenelim</span></button><button class="tab" id="tb5"><span class="ic">📿</span><span>Zikirmatik</span></button><button class="tab" id="tb6"><span class="ic">🗓️</span><span>İslami Takvim</span></button><button class="tab" id="tb4"><span class="ic">🤝</span><span>Destek</span></button><button class="tab" id="tb2"><span class="ic">⚙️</span><span>Ayarlar</span></button></div>
 
 <div id="p1">
-<h1>🕌 Ezan ve Ayet</h1>
-<input type="search" id="cs" placeholder="Şehir ara (örn. Mersin)" autocomplete="off">
-<div class="res" id="cr"></div>
-<div class="sel" id="csel"></div>
-<div class="hero"><div class="l" id="nl">Yükleniyor</div><div class="cd" id="cd">--:--:--</div><div class="s" id="ns"></div></div>
-<div class="date" id="dt"></div>
-<div class="card" id="list"></div>
-<div class="card ay"><div class="h">Kuran-ı Kerim Ayet Bölümü</div><div class="t" id="vt"></div><div class="k" id="vk"></div><div class="btns"><button class="btn o" id="nv">Başka ayet</button></div></div>
-<div class="card pad"><h2>Önemli Camiler</h2><div class="mrow"><div><div id="cams"></div><button class="btn o sm" id="nc">Başka cami</button></div><div class="dg" id="dgb"><div id="dg"></div></div></div><div class="st">Resme dokununca bilgi açılır. Resimler sadeleştirilmiş çizimlerdir.</div></div>
+<div class="hd"><div class="hdt"><div><div class="hds" id="dt"></div><div class="hdn">Ezan ve Ayet</div><div class="hds loc" id="locb">Konum: <b id="locn"></b> ›</div></div><svg width="34" height="34" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="#f2c46a"/></svg></div>
+<div class="hdi"><div class="hl" id="nl"></div><div class="hc" id="cd">--:--:--</div><div class="hds" id="ns"></div><div class="pl" id="list" style="margin-top:8px"></div></div></div>
+<div class="card ay"><div class="ayh"><b>Günün Ayeti</b><span class="bdg">Günlük içerik</span></div><div class="t" id="vt"></div><div class="k" id="vk"></div><div class="btns"><button class="btn o" id="nv">Başka ayet</button></div></div>
+<div class="card pad"><h2>Hızlı Erişim</h2><div class="qa">
+<button data-q="kuran"><svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>Kur’an</button>
+<button data-q="kible"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6z"/></svg>Kıble</button>
+<button data-q="dua"><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>Dualar</button>
+<button data-q="zikir"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>Zikir</button>
+<button data-q="ogren"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Öğrenelim</button>
+<button data-q="takvim"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Takvim</button>
+<button data-q="cami"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Camiler</button>
+<button data-q="destek"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>Destek</button></div></div>
+<div class="card pad"><h2>Bugünkü hedefin</h2><div class="gl"><span>Kur’an okuma</span><b id="hg1"></b></div><div class="bar g"><i id="hb1" style="width:0"></i></div><div class="gl"><span>Zikir</span><b id="hg2"></b></div><div class="bar g"><i id="hb2" style="width:0"></i></div></div>
+<div class="card pad" id="camcard"><h2>Önemli Camiler</h2><div class="mrow"><div><div id="cams"></div><button class="btn o sm" id="nc">Başka cami</button></div><div class="dg" id="dgb"><div id="dg"></div></div></div><div class="st">Resme dokununca bilgi açılır. Resimler sadeleştirilmiş çizimlerdir.</div></div>
+<div class="card pad" id="kbcard"><h2>🧭 Kıble Bulucu</h2><div class="kbr"><svg viewBox="0 0 120 120"><circle id="kr" cx="60" cy="60" r="54" fill="var(--card)" stroke="var(--line)" stroke-width="4"/><g id="pg"><text x="60" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">K</text><g id="qm"><rect x="52" y="30" width="16" height="16" rx="2" fill="#151515"/><rect x="52" y="36" width="16" height="3" fill="#d4a017"/></g></g><polygon points="60,0 53,10 67,10" fill="#d64545"/><circle cx="60" cy="60" r="3" fill="var(--muted)"/></svg><div class="dg" id="kb1"></div></div></div>
 <p class="note">Vakitler cihazda astronomik formülle hesaplanır (UTC+3); Diyanet takvimiyle birkaç dakika fark olabilir, ibadet için resmî takvimi esas al. Mealler kısa örneklerdir; resmî bir meal ile karşılaştır. Uyarılar en fazla 30 gün öncesinden planlanır, uygulamayı en az ayda bir aç.</p>
 </div>
 
-<div id="p3" hidden><h1>📚 Öğrenelim</h1><div class="card ay big"><div class="t" id="qt"></div><div id="qo"></div><div class="st" id="qs"></div></div></div>
+<div id="p3" hidden><h1>📚 Öğrenelim</h1>
+<div id="p3lock" class="card pad"><h2>🔒 Öğrenelim kilitli</h2><div class="st" style="font-size:14px">Bu bölüm 150 TL ve üzeri destekçilere açılır.</div><div class="btns"><button class="btn" id="golock">Destek sayfasına git</button></div></div>
+<div id="p3open" hidden>
+<div class="sbt"><button class="on" id="st5">📖 <span>Kur’an-ı Kerim</span></button><button id="st1">❓ <span>Sorular</span></button><button id="st2">🕌 <span>Namaz Nasıl Kılınır?</span></button><button id="st3">🤲 <span>Dualar</span></button><button id="st4">📜 <span>İslam Tarihi</span></button></div>
+<div id="p3e" hidden><div class="tel"><b>Telif ve kaynak bilgisi:</b> Kur’an-ı Kerim içeriği (Arapça metin, Türkçe meal, Latin harfli okunuş ve sesli okuma) T.C. Diyanet İşleri Başkanlığı’nın <b>kuran.diyanet.gov.tr</b> sitesinden alınmıştır. Her türlü hak Diyanet İşleri Başkanlığı’na aittir. Hak sahibi talep ederse bu bölüm kaldırılacaktır.</div>
+<div class="card pad"><div class="row"><select id="ks"></select><input type="search" id="ka" inputmode="numeric" style="max-width:84px" placeholder="Ayet"></div>
+<div class="row" style="margin-top:8px"><select id="kc"></select><button class="btn" id="kgo" style="flex:0 0 80px">Git</button></div>
+<div class="btns"><button class="btn o sm2" id="kp">‹ Önceki</button><button class="btn sm2" id="kd">Okudum ✓</button><button class="btn o sm2" id="kn">Sonraki ›</button><button class="btn o sm2" id="kb">🔖 Yer imi</button></div>
+<div class="st" id="kinfo"></div></div>
+<div class="card" style="padding:0;overflow:hidden"><iframe id="kf" style="width:100%;height:68vh;border:0;background:#fff" referrerpolicy="no-referrer"></iframe></div>
+<div class="st"><a id="kopen" target="_blank" rel="noopener" style="color:var(--accent)">Sayfa boş görünüyorsa Diyanet sitesini tarayıcıda aç</a></div>
+<div class="card pad"><h2>Yer imleri</h2><div id="kbm"></div></div>
+<div class="card pad"><h2>Günlük okuma hedefi (ayet)</h2><div class="row" style="align-items:center"><input type="search" id="kg" inputmode="numeric" style="max-width:100px"><b id="kgt"></b></div><div class="bar g" style="margin-top:10px"><i id="kgb" style="width:0"></i></div></div>
+<div class="tel">Kur’an içeriği Diyanet’in sayfasından gösterilir; Arapça metin, meal, okunuş ve ayet bazlı dinleme seçenekleri o sayfanın kendi menülerindedir.</div></div>
+<div id="p3a"><div id="qwrap"><div class="card ay big"><div class="t" id="qt"></div><div id="qo"></div><div class="st" id="qs"></div></div></div>
+<div id="qlock" class="card pad" hidden><h2>🔒 Sorular kilitli</h2><div class="st" style="font-size:14px">Sorular 400 TL seviyesindeki destekçilere açılır.</div></div></div>
+<div id="p3b" hidden></div><div id="p3c" hidden></div><div id="p3d" hidden></div></div></div>
+
+<div id="p5" hidden><h1>📿 Zikirmatik</h1>
+<div class="card pad"><div class="res" id="zl"></div>
+<button class="zbtn" id="zb"><span id="zc">0</span><small id="zt"></small></button>
+<div class="btns" style="justify-content:center"><button class="btn o" id="zr">Sıfırla</button><label class="st" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="zv"> <span>Titreşim</span></label></div></div>
+<div class="card pad"><h2>Günlük hedef</h2><div class="row" style="align-items:center"><input type="search" id="zg" inputmode="numeric" style="max-width:120px"><b id="zgt"></b></div><div class="bar" style="margin-top:10px"><i id="zbar" style="width:0"></i></div></div>
+<div class="card pad"><h2>Zikir geçmişi</h2><div id="zh"></div></div></div>
+
+<div id="p6" hidden><h1>🗓️ İslami Takvim</h1>
+<div class="card pad" id="tk1"></div>
+<div class="card pad"><div class="calh"><button class="btn o sm2" id="cp">‹</button><b id="ct"></b><button class="btn o sm2" id="cn">›</button></div><div class="cal" id="cg"></div></div>
+<div class="card pad"><h2>Kandil günleri</h2><div id="tkd"></div></div>
+<div class="card pad"><h2>Mübarek günler</h2><div id="tmb"></div></div>
+<div class="card pad"><h2>Ramazan takvimi</h2><div id="trm"></div></div>
+<div class="card pad"><label class="st" style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="tnb"> <span>Önemli gün bildirimleri</span></label><div class="st" id="tns"></div></div></div>
+
+<div id="p4" hidden><h1>🤝 Geliştiriciye Destek Ol</h1>
+<div class="card pad"><p style="margin:0 0 8px;line-height:1.6">Bu uygulama ücretsizdir. Beğendiysen küçük bir destekle geliştirilmesine katkıda bulunabilirsin. Destek seviyesine göre bazı bölümler açılır.</p>
+<script src="https://kreosus.com/embed.js" data-creator="ezanveayet" data-type="card" data-theme="auto" async></script></div>
+<div class="card pad"><h2>Destek seviyeleri</h2>
+<div class="tier"><b>50 TL</b> · Destekçi<br><span>Sadece destek, açılan bölüm yok.</span></div>
+<div class="tier"><b>150 TL</b> · Namaz bölümü<br><span>“Namaz Nasıl Kılınır?” bölümü açılır.</span></div>
+<div class="tier"><b>400 TL</b> · Tam erişim<br><span>Tüm bölümler: Sorular, Namaz ve ezan sesi.</span></div></div>
+<div class="card pad"><h2>Destek kodun var mı?</h2><div class="st">Destek olduktan sonra sana iletilen kodu buraya gir.</div><input type="search" id="kod" placeholder="EV3-XXXX-XXXXXX" autocomplete="off"><div class="btns"><button class="btn" id="kodb">Kodu gir</button></div><div class="st" id="kodm"></div><div class="st"><b id="lv"></b></div></div></div>
 
 <div id="p2" hidden>
 <h1>⚙️ Ayarlar</h1>
+<div class="card pad"><h2>Şehir</h2><input type="search" id="cs" placeholder="Şehir ara (örn. Mersin)" autocomplete="off"><div class="res" id="cr"></div><div class="sel" id="csel"></div></div>
+<div class="card pad"><h2>Dil / Language / اللغة</h2><select id="lng"><option value="tr">Türkçe</option><option value="en">English</option><option value="ar">العربية</option></select></div>
 <div class="card pad"><h2>Bildirim gelecek vakitler</h2></div>
 <div class="card" id="vkl" style="margin-top:-12px"></div>
 <div class="card pad"><h2>Bildirim sesi</h2>
@@ -90,6 +174,33 @@ input[type=search],select{width:100%;padding:12px;border-radius:12px;border:1px 
 <div id="mdl" hidden><div class="sheet"><div class="sh"><b id="mt"></b><button id="mx" aria-label="Kapat">✕</button></div><div id="mb"></div></div></div>
 <script>
 const EZAN_SES=false;
+let lang="tr",lvl=0;try{lang=localStorage.getItem("lang")||"tr";lvl=+(localStorage.getItem("lvl")||0)}catch(e){}
+const LM={};[["Ana Sayfa","Home","الرئيسية"],["Öğrenelim","Learn","تعلّم"],["Destek","Support","دعم"],["Ayarlar","Settings","الإعدادات"],
+["İmsak","Fajr","الفجر"],["Güneş","Sunrise","الشروق"],["Öğle","Dhuhr","الظهر"],["İkindi","Asr","العصر"],["Akşam","Maghrib","المغرب"],["Yatsı","Isha","العشاء"],
+["{n} vaktine kalan","Time until {n}","المتبقي على {n}"],["Şehir ara (örn. Mersin)","Search city (e.g. Mersin)","ابحث عن مدينة (مثل مرسين)"],["Seçili şehir:","Selected city:","المدينة المختارة:"],
+["Kuran-ı Kerim Ayet Bölümü","Quran Verse Section","قسم آيات القرآن الكريم"],["Başka ayet","Another verse","آية أخرى"],["Önemli Camiler","Important Mosques","مساجد مهمة"],["Başka cami","Another mosque","مسجد آخر"],
+["Resme dokununca bilgi açılır. Resimler sadeleştirilmiş çizimlerdir.","Tap the picture for details. Pictures are simplified drawings.","اضغط على الصورة للمزيد. الصور رسوم مبسّطة."],
+["⚙️ Ayarlar","⚙️ Settings","⚙️ الإعدادات"],["Bildirim gelecek vakitler","Prayers to notify","أوقات الإشعارات"],["Bildirim sesi","Notification sound","صوت الإشعار"],["Ezan sesi","Adhan sound","صوت الأذان"],["Telefonun varsayılan sesi","Phone default sound","صوت الهاتف الافتراضي"],
+["Hicrî takvim ayarı","Hijri calendar adjustment","ضبط التقويم الهجري"],["1 gün geri","1 day back","يوم للخلف"],["Hesaplanan tarih","Calculated date","التاريخ المحسوب"],["1 gün ileri","1 day forward","يوم للأمام"],
+["Bildirimleri yenile","Refresh notifications","تحديث الإشعارات"],["Tam zamanlı uyarı izni","Exact alarm permission","إذن التنبيه الدقيق"],["Test bildirimi (5 sn)","Test notification (5 s)","إشعار تجريبي (5 ث)"],
+["📚 Öğrenelim","📚 Let’s Learn","📚 لنتعلّم"],["Sorular","Questions","الأسئلة"],["Namaz Nasıl Kılınır?","How to Pray","كيف نصلّي؟"],["🤝 Geliştiriciye Destek Ol","🤝 Support the Developer","🤝 ادعم المطوّر"],
+["Destek seviyeleri","Support levels","مستويات الدعم"],["Destekçi","Supporter","داعم"],["Namaz bölümü","Prayer section","قسم الصلاة"],["Tam erişim","Full access","وصول كامل"],
+["Sadece destek, açılan bölüm yok.","Support only; nothing is unlocked.","دعم فقط دون فتح أقسام."],["“Namaz Nasıl Kılınır?” bölümü açılır.","Unlocks the “How to Pray” section.","يفتح قسم «كيف نصلّي؟»."],["Tüm bölümler: Sorular, Namaz ve ezan sesi.","All sections: Questions, Prayer and adhan sound.","كل الأقسام: الأسئلة والصلاة وصوت الأذان."],
+["Destek kodun var mı?","Have a support code?","هل لديك رمز دعم؟"],["Destek olduktan sonra sana iletilen kodu buraya gir.","Enter the code sent to you after supporting.","أدخل الرمز الذي وصلك بعد الدعم."],["Kodu gir","Submit code","إدخال الرمز"],["Kod geçersiz.","Invalid code.","الرمز غير صالح."],["Kod kabul edildi!","Code accepted!","تم قبول الرمز!"],["Seviyen","Your level","مستواك"],
+["🔒 Öğrenelim kilitli","🔒 Learn is locked","🔒 قسم التعلّم مقفل"],["Bu bölüm 150 TL ve üzeri destekçilere açılır.","Opens for supporters at 150 TL and above.","يُفتح للداعمين بمستوى 150 ليرة فأكثر."],["Destek sayfasına git","Go to Support","اذهب إلى الدعم"],
+["🔒 Sorular kilitli","🔒 Questions are locked","🔒 الأسئلة مقفلة"],["Sorular 400 TL seviyesindeki destekçilere açılır.","Questions open for supporters at 400 TL.","تُفتح الأسئلة للداعمين بمستوى 400 ليرة."],["Ezan sesi 3. seviye destekçilere açıktır.","Adhan sound is for level 3 supporters.","صوت الأذان للداعمين من المستوى 3."],["Ezan sesi dosyası eklenmemiş.","Adhan sound file not added.","لم تتم إضافة ملف صوت الأذان."],
+["Niyet, tekbir","Intention, takbir","النية والتكبير"],["Kıyâm","Standing","القيام"],["Rükû","Bowing","الركوع"],["Doğrul","Rise","الاعتدال"],["Secde","Prostration","السجود"],["Otur","Sit","الجلسة"],["İlk oturuş","First sitting","التشهد الأول"],["Son oturuş","Final sitting","التشهد الأخير"],["Selâm","Salam","السلام"],["Kunut tekbiri","Qunut takbir","تكبيرة القنوت"],["{n}. rekât","Rak‘ah {n}","الركعة {n}"],["{n} rekât","{n} rak‘ahs","{n} ركعات"],
+["Sabah Namazı","Fajr Prayer","صلاة الفجر"],["Öğle Namazı","Dhuhr Prayer","صلاة الظهر"],["İkindi Namazı","Asr Prayer","صلاة العصر"],["Akşam Namazı","Maghrib Prayer","صلاة المغرب"],["Yatsı Namazı","Isha Prayer","صلاة العشاء"],
+["Hicrî yılbaşı","Islamic New Year","رأس السنة الهجرية"],["Aşure Günü","Day of Ashura","يوم عاشوراء"],["Mevlid Kandili (gecesi)","Mawlid night","ليلة المولد النبوي"],["Miraç Kandili (gecesi)","Night of Mi‘raj","ليلة الإسراء والمعراج"],["Berat Kandili (gecesi)","Night of Bara’ah","ليلة البراءة"],["Ramazan başlangıcı","Start of Ramadan","بداية رمضان"],["Kadir Gecesi","Laylat al-Qadr","ليلة القدر"],["Ramazan Bayramı","Eid al-Fitr","عيد الفطر"],["Kurban Bayramı","Eid al-Adha","عيد الأضحى"],
+["Hicrî:","Hijri:","هجري:"],["bugün","today","اليوم"],["gün","days","يوم"],["İslami Takvim","Islamic Calendar","التقويم الإسلامي"],["İslam Tarihi","Islamic History","التاريخ الإسلامي"],["Kandil günleri","Holy nights","الليالي المباركة"],["Mübarek günler","Blessed days","الأيام المباركة"],["Ramazan takvimi","Ramadan calendar","جدول رمضان"],["Önemli gün bildirimleri","Important day notifications","إشعارات الأيام المهمة"],["Sahur (imsak)","Suhoor (Imsak)","السحور (الإمساك)"],["İftar","Iftar","الإفطار"],["Sahur","Suhoor","السحور"],["Zikirmatik","Dhikr","المسبحة"],["Dualar","Duas","الأدعية"],["Kıble Bulucu","Qibla Finder","محدد القبلة"],["Sıfırla","Reset","إعادة ضبط"],["Titreşim","Vibration","الاهتزاز"],["Günlük hedef","Daily goal","الهدف اليومي"],["Zikir geçmişi","Dhikr history","سجل الأذكار"]].forEach(r=>LM[r[0]]=r);
+const X=s=>lang==="tr"||!LM[s]?s:LM[s][lang==="en"?1:2];
+const LOC=()=>({tr:"tr-TR",en:"en-GB",ar:"ar"})[lang];
+const AYE=["Muharram","Safar","Rabi al-awwal","Rabi al-thani","Jumada al-awwal","Jumada al-thani","Rajab","Sha’ban","Ramadan","Shawwal","Dhu al-Qadah","Dhu al-Hijjah"];
+const AYA=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+function fnv(t){let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h}
+const KH={2123405109:2,1293638814:3};
+function kodDogrula(k){return KH[fnv(k.trim().toUpperCase())]||0}
+const orig=new WeakMap();
 const AYETLER=[
 {k:"İnşirâh, 94/5-6",t:"Şüphesiz zorluğun yanında bir kolaylık vardır. Gerçekten, zorluğun yanında bir kolaylık daha vardır."},
 {k:"Bakara, 2/286",t:"Allah, kimseye gücünün yettiğinden fazlasını yüklemez."},
@@ -145,18 +256,16 @@ const save=()=>{try{localStorage.setItem("cn",C[ci][0]);localStorage.setItem("on
 const place=()=>({n:C[ci][0],lat:C[ci][1],lng:C[ci][2]});
 const say=t=>$("st").textContent=t;
 let pt;const later=()=>{clearTimeout(pt);pt=setTimeout(plan,700)};
-function tab(n){[1,2,3].forEach(i=>{$("p"+i).hidden=n!==i;$("tb"+i).classList.toggle("on",n===i)});window.scrollTo(0,0)}
-$("tb1").onclick=()=>tab(1);$("tb2").onclick=()=>tab(2);$("tb3").onclick=()=>tab(3);
-function selTxt(){$("csel").textContent="Seçili şehir: "+C[ci][0]}
+function tab(n){[1,2,3,4,5,6].forEach(i=>{$("p"+i).hidden=n!==i;$("tb"+i).classList.toggle("on",n===i)});window.scrollTo(0,0);if(n===6)tkDraw()}
+$("tb1").onclick=()=>tab(1);$("tb2").onclick=()=>tab(2);$("tb3").onclick=()=>tab(3);$("tb4").onclick=()=>tab(4);$("tb5").onclick=()=>tab(5);$("tb6").onclick=()=>tab(6);
+function selTxt(){$("csel").textContent=X("Seçili şehir:")+" "+C[ci][0]}
 $("cs").oninput=()=>{const q=norm($("cs").value.trim());if(!q){$("cr").innerHTML="";return}
 const r=C.map((c,i)=>[c[0],i]).filter(x=>norm(x[0]).includes(q)).slice(0,8);
 $("cr").innerHTML=r.length?r.map(x=>`<button data-i="${x[1]}">${x[0]}</button>`).join(""):'<span class="sel">Şehir bulunamadı.</span>'};
 $("cr").onclick=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i===undefined)return;ci=+i;save();$("cs").value="";$("cr").innerHTML="";selTxt();render();later()};
 selTxt();
-$("vkl").innerHTML=NM.map((x,i)=>`<label class="v"><span>${x} vakti</span><input type="checkbox" data-i="${i}" ${on[i]?"checked":""}></label>`).join("");
+function buildVk(){$("vkl").innerHTML=NM.map((x,i)=>`<label class="v"><span>${X(x)}</span><input type="checkbox" data-i="${i}" ${on[i]?"checked":""}></label>`).join("")}
 $("vkl").onchange=e=>{const i=e.target.dataset.i;if(i===undefined)return;on[+i]=e.target.checked?1:0;save();later()};
-if(!EZAN_SES){$("snd").querySelector('option[value="ezan"]').disabled=true;$("sndn").textContent="Ezan sesi dosyası eklenmemiş. Depoya bir ses dosyası (mp3) yüklenince bu seçenek etkinleşir."}
-else $("sndn").textContent="Ses dosyası ilk 10 saniyeyle sınırlanır.";
 $("snd").value=snd;$("snd").onchange=()=>{snd=$("snd").value;save();later()};
 function showVerse(){const v=rnd();$("vt").textContent=v.t;$("vk").textContent="— "+v.k}
 $("nv").onclick=showVerse;
@@ -184,20 +293,21 @@ function showCams(){let c;do{c=CAMILER[Math.floor(Math.random()*CAMILER.length)]
 function openCami(c){const b=BILGI[c.n];$("mt").textContent=c.n;$("mb").innerHTML=`<div class="mi">${camiSvg(c)}</div><p><b>📍 Yer:</b> ${b[0]}</p><p><b>🏗️ Yapım:</b> ${b[1]}</p><p><b>📜 Tarihî bilgi:</b> ${b[2]}</p><p class="src">Ayrıntı için: <a href="https://tr.wikipedia.org/w/index.php?search=${encodeURIComponent(c.n)}" target="_blank" rel="noopener">Vikipedi</a></p>`;$("mdl").hidden=false}
 $("mx").onclick=()=>{$("mdl").hidden=true};$("mdl").onclick=e=>{if(e.target.id==="mdl")$("mdl").hidden=true};
 const AY=["Muharrem","Safer","Rebiülevvel","Rebiülahir","Cemaziyelevvel","Cemaziyelahir","Recep","Şaban","Ramazan","Şevval","Zilkade","Zilhicce"];
-const OL=[["Hicrî yılbaşı",1,1,"1 Muharrem"],["Aşure Günü",1,10,"10 Muharrem"],["Mevlid Kandili (gecesi)",3,11,"11/12 Rebiülevvel"],["Miraç Kandili (gecesi)",7,26,"26/27 Recep"],["Berat Kandili (gecesi)",8,14,"14/15 Şaban"],["Ramazan başlangıcı",9,1,"1 Ramazan"],["Kadir Gecesi",9,26,"26/27 Ramazan"],["Ramazan Bayramı",10,1,"1–3 Şevval"],["Kurban Bayramı",12,10,"10–13 Zilhicce"]];
+const ayn=m=>lang==="en"?AYE[m-1]:lang==="ar"?AYA[m-1]:AY[m-1];
+const OL=[["Hicrî yılbaşı",1,1,"1"],["Aşure Günü",1,10,"10"],["Mevlid Kandili (gecesi)",3,11,"11/12"],["Miraç Kandili (gecesi)",7,26,"26/27"],["Berat Kandili (gecesi)",8,14,"14/15"],["Ramazan başlangıcı",9,1,"1"],["Kadir Gecesi",9,26,"26/27"],["Ramazan Bayramı",10,1,"1–3"],["Kurban Bayramı",12,10,"10–13"]];
 let HF=null,hof=0,dgL=[],dgI=0;
 try{HF=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric",timeZone:"UTC"})}catch(e){}
 try{hof=+(localStorage.getItem("hof")||0)}catch(e){}
 function hij(t){const p=HF.formatToParts(new Date(t)),g=k=>+p.find(x=>x.type===k).value;return[g("month"),g("day")]}
 function buildDg(){dgL=[];
 if(HF){try{const n=new Date(Date.now()+3*36e5),base=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),12);
-OL.forEach(o=>{for(let i=0;i<400;i++){const t=base+i*864e5,h=hij(t-hof*864e5);if(h[0]===o[1]&&h[1]===o[2]){dgL.push({n:o[0],h:o[3],t,i});break}}});
+OL.forEach(o=>{for(let i=0;i<400;i++){const t=base+i*864e5,h=hij(t-hof*864e5);if(h[0]===o[1]&&h[1]===o[2]){dgL.push({n:o[0],h:o[3],m:o[1],t,i});break}}});
 dgL.sort((a,b)=>a.t-b.t)}catch(e){dgL=[]}}
 drawDg()}
 function drawDg(){
 if(!dgL.length){$("dg").innerHTML="<div>Takvim bilgisi bu cihazda yok.</div>";return}
-const o=dgL[dgI%dgL.length],ds=new Date(o.t).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",weekday:"long",timeZone:"UTC"});
-$("dg").innerHTML=`<div><b>${o.n}</b></div><div>Hicrî: ${o.h} · ${o.i===0?"bugün":o.i+" gün"}</div><div>${ds}</div>`}
+const o=dgL[dgI%dgL.length],ds=new Date(o.t).toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric",weekday:"long",timeZone:"UTC"});
+$("dg").innerHTML=`<div><b>${X(o.n)}</b></div><div>${X("Hicrî:")} ${o.h} ${ayn(o.m)} · ${o.i===0?X("bugün"):o.i+" "+X("gün")}</div><div>${ds}</div>`}
 $("hof").value=hof;$("hof").onchange=()=>{hof=+$("hof").value;try{localStorage.setItem("hof",hof)}catch(e){}dgI=0;buildDg()};
 $("dgb").onclick=()=>{dgI++;drawDg()};
 setInterval(()=>{dgI++;drawDg()},5000);setInterval(buildDg,36e5);
@@ -217,9 +327,36 @@ const SORULAR=[
 ["İstanbul’u fetheden padişah kimdir?","Fâtih Sultan Mehmed","Yavuz Sultan Selim","Kanunî Sultan Süleyman"],["Kur’an kaç cüzden oluşur?","30","60","114"],["Besmele hangi sûrenin başında yazılmaz?","Tevbe","Fâtiha","Yâsîn"],
 ["İlk insan ve ilk peygamber kimdir?","Hz. Âdem","Hz. Nuh","Hz. İbrahim"],["Kâbe’yi oğlu İsmâil ile yükselttiği kabul edilen peygamber kimdir?","Hz. İbrahim","Hz. Nuh","Hz. Mûsâ"],
 ["Tufan’da gemi yapan peygamber kimdir?","Hz. Nuh","Hz. Mûsâ","Hz. İsâ"],["Zebur hangi peygambere verilmiştir?","Hz. Dâvûd","Hz. Mûsâ","Hz. İsâ"],["Allah’ın güzel isimlerine ne denir?","Esmâ-i Hüsnâ","Kelime-i Tevhid","Salavat"],
-["Orucun başlangıç vakti hangisidir?","İmsak","Öğle","İkindi"],["Oruç hangi vakitte açılır?","Akşam","İkindi","Yatsı"],["Safâ ile Merve arasında gidip gelmeye ne denir?","Sa’y","Tavaf","Vakfe"]
+["Orucun başlangıç vakti hangisidir?","İmsak","Öğle","İkindi"],["Oruç hangi vakitte açılır?","Akşam","İkindi","Yatsı"],["Safâ ile Merve arasında gidip gelmeye ne denir?","Sa’y","Tavaf","Vakfe"],["Peygamberimizin doğduğu yıl hangi olayla anılır?","Fil Vakası","Hicret","Bedir Savaşı"],["Peygamberimizin süt annesi kimdir?","Halime","Âmine","Hatice"],["Hz. Muhammed’e ilk iman eden kadın kimdir?","Hz. Hatice","Hz. Âişe","Hz. Fâtıma"],["Çocuklar arasında ilk iman eden kimdir?","Hz. Ali","Hz. Ömer","Hz. Osman"],["“Zinnureyn” (iki nur sahibi) lakabıyla anılan halife kimdir?","Hz. Osman","Hz. Ömer","Hz. Ali"],["“Fârûk” lakabıyla anılan halife kimdir?","Hz. Ömer","Hz. Ebû Bekir","Hz. Osman"],["“Sıddîk” lakabıyla anılan sahabî kimdir?","Hz. Ebû Bekir","Hz. Ömer","Hz. Ali"],["Hicret yolculuğunda Peygamberimizle Sevr Mağarası’nda bulunan sahabî kimdir?","Hz. Ebû Bekir","Hz. Ömer","Hz. Bilâl"],["Mekke’den Medine’ye hicret edenlere ne denir?","Muhâcir","Ensâr","Tâbiîn"],["Medineli Müslümanlara ne denir?","Ensâr","Muhâcir","Havâriler"],["Kur’an yaklaşık kaç yılda indirilmiştir?","23","10","40"],["Kur’an’ın indirilmeye başlandığı gece hangisidir?","Kadir Gecesi","Berat Gecesi","Regaib Gecesi"],["Hicretten sonra Medine yakınında yapılan ilk mescit hangisidir?","Kuba Mescidi","Mescid-i Aksâ","Mescid-i Haram"],["Beş vakit namaz hangi olayda farz kılınmıştır?","Miraç","Hicret","Bedir"],["Arafat’ta bekleme ibadetine ne denir?","Vakfe","Tavaf","Sa’y"],["Kâbe’nin etrafında dönmeye ne denir?","Tavaf","Sa’y","Vakfe"],["Peygamberimizin hastalığında namazı kıldıran sahabî kimdir?","Hz. Ebû Bekir","Hz. Ömer","Hz. Ali"],["Kur’an’ı mushaf olarak çoğaltan halife kimdir?","Hz. Osman","Hz. Ömer","Hz. Ali"],["Kudüs’ün fethi hangi halife döneminde olmuştur?","Hz. Ömer","Hz. Ebû Bekir","Hz. Ali"],["Hz. Ali’nin eşi kimdir?","Hz. Fâtıma","Hz. Hatice","Hz. Âişe"],["Hz. Hasan ve Hz. Hüseyin’in dedesi kimdir?","Hz. Muhammed","Hz. Ebû Bekir","Hz. Ömer"],["Hz. Yûsuf’un babası kimdir?","Hz. Yâkub","Hz. İshak","Hz. İbrahim"],["Tevrat hangi peygambere verilmiştir?","Hz. Mûsâ","Hz. Îsâ","Hz. Dâvûd"],["İncil hangi peygambere verilmiştir?","Hz. Îsâ","Hz. Mûsâ","Hz. Dâvûd"],["Hz. Mûsâ’nın kardeşi ve yardımcısı kimdir?","Hz. Hârûn","Hz. Yahyâ","Hz. İsmâil"],["Sabrıyla örnek gösterilen peygamber kimdir?","Hz. Eyyûb","Hz. Nuh","Hz. Yûnus"],["Balığın karnında kalan peygamber kimdir?","Hz. Yûnus","Hz. Eyyûb","Hz. Zekeriyyâ"],["Ateşe atılan ama ateşin serinlik olduğu peygamber kimdir?","Hz. İbrahim","Hz. Mûsâ","Hz. Îsâ"],["Kur’an’da adı geçen tek kadın kimdir?","Hz. Meryem","Hz. Hatice","Hz. Âişe"],["Hicrî takvimde kaç ay vardır?","12","10","13"],["Hicrî yılın ilk ayı hangisidir?","Muharrem","Ramazan","Recep"],["Ramazan, Hicrî takvimin kaçıncı ayıdır?","9","8","10"],["Aşağıdakilerden hangisi İslam’ın şartlarındandır?","Zekât","Teravih","Kurban"],["İmanın şartı kaç tanedir?","6","5","7"],["Aşağıdakilerden hangisi imanın şartlarındandır?","Ahiret gününe inanmak","Hacca gitmek","Zekât vermek"],["Hanefî mezhebine göre bayram namazının hükmü nedir?","Vâcip","Farz","Mekruh"],["Cenaze namazının hükmü nedir?","Farz-ı kifâye","Farz-ı ayn","Vâcip"],["Su bulunamadığında abdest yerine ne yapılır?","Teyemmüm","Sa’y","Tavaf"],["Mescid-i Nebevî hangi şehirdedir?","Medine","Mekke","Kudüs"],["Mescid-i Aksâ hangi şehirdedir?","Kudüs","Şam","Kahire"],["Selimiye Camii’ni yapan mimar kimdir?","Mimar Sinan","Sedefkâr Mehmed Ağa","Mimar Kemaleddin"],["Sultanahmet Camii’nin diğer adı nedir?","Mavi Cami","Yeşil Cami","Beyaz Cami"],["Peygamberimiz hangi yıl vefat etmiştir (Miladî)?","632","622","661"],["Hicret hangi yılda gerçekleşmiştir (Miladî)?","622","632","610"],["Mekke’nin fethi hangi yılda olmuştur (Miladî)?","630","624","622"]
 ];
 let qs=[],skD=0,skT=0;
+const SK="#f0c8a0",CL="#2f8f5f",PT="#2b3f66";
+const bd=(t,l,a,h,d)=>`<path d="${l}" stroke="${PT}" stroke-width="11"/><path d="${t}" stroke="${CL}" stroke-width="17"/><path d="${a}" stroke="#3fae7c" stroke-width="9"/><circle cx="${d[0]}" cy="${d[1]}" r="4.6" fill="${SK}"/><circle cx="${h[0]}" cy="${h[1]}" r="9.5" fill="${SK}" stroke="#d9a877" stroke-width="1.6"/><path d="M${h[0]-9.5} ${h[1]-1}A9.5 9 0 0 1 ${h[0]+9.5} ${h[1]-1}Z" fill="#fff" stroke="#cfcfcf" stroke-width="1.2"/>`;
+const CEL=bd("M52 42V74","M52 76L84 86L56 90","M52 48L68 64L82 82",[52,28],[82,83]);
+const POSE={
+tekbir:bd("M60 40V62","M60 64V88","M60 44L72 36V22",[60,24],[72,19]),
+kiyam:bd("M60 40V62","M60 64V88","M60 46L72 52L62 54",[60,24],[62,54]),
+ruku:bd("M48 60H80","M48 62V88","M78 60L56 74",[93,56],[56,74]),
+kavme:bd("M60 40V62","M60 64V88","M60 46V66",[60,24],[60,67]),
+secde:bd("M56 68L88 76","M18 88L42 84L56 68","M86 78L98 88",[100,78],[98,89]),
+celse:CEL,
+selam:CEL+'<path d="M66 28H78M74 24L78 28L74 32" stroke="#555" stroke-width="2.5"/>'};
+const fig=(k,c)=>`<div class="stp"><svg viewBox="0 0 120 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="90" width="112" height="7" rx="3.5" fill="#8a2f45"/>${POSE[k]}</svg>${X(c)}</div>`;
+function seq(n,v){const a=[["tekbir","Niyet, tekbir"]];
+for(let r=1;r<=n;r++){a.push(["#",r],["kiyam","Kıyâm"]);if(v&&r===3)a.push(["tekbir","Kunut tekbiri"]);
+a.push(["ruku","Rükû"],["kavme","Doğrul"],["secde","Secde"],["celse","Otur"],["secde","Secde"]);
+if(r===n)a.push(["celse","Son oturuş"],["selam","Selâm"]);else if(r===2)a.push(["celse","İlk oturuş"])}
+return a}
+const NMZ=[
+["Sabah Namazı","4",[["2 rekât sünnet",2],["2 rekât farz",2]],["Sünnet ve farz aynı şekilde kılınır, fark niyettedir.","İki rekâtta da Fâtiha’dan sonra bir sûre okunur.","2. rekâtta oturulur; Ettehiyyât, Salli-Bârik ve Rabbenâ duaları okunup selâm verilir."]],
+["Öğle Namazı","10",[["4 rekât ilk sünnet",4],["4 rekât farz",4],["2 rekât son sünnet",2]],["Dört rekâtlıklarda 2. rekâtta oturulur ve yalnızca Ettehiyyât okunur, sonra ayağa kalkılır.","Farzın 3. ve 4. rekâtlarında yalnızca Fâtiha okunur; sünnetlerde sûre de okunur.","Son oturuşta Ettehiyyât, Salli-Bârik ve Rabbenâ okunup selâm verilir."]],
+["İkindi Namazı","8",[["4 rekât sünnet",4],["4 rekât farz",4]],["Öğle namazıyla aynı düzende kılınır.","Dört rekâtlıklarda 2. rekâtta oturulur.","Sünnet, farzdan önce kılınır."]],
+["Akşam Namazı","5",[["3 rekât farz",3],["2 rekât sünnet",2]],["Farz 3 rekâttır: 2. rekâtta oturulur (Ettehiyyât), 3. rekâtta kalkılıp yalnızca Fâtiha okunur.","Son oturuşta tüm dualar okunup selâm verilir.","Sünnet, farzdan sonra kılınır."]],
+["Yatsı Namazı","13",[["4 rekât ilk sünnet",4],["4 rekât farz",4],["2 rekât son sünnet",2],["3 rekât vitir",3,1]],["Yatsının farzı 4 rekâttır; öğle ve ikindi gibi kılınır.","Vitir 3 rekâttır: 2. rekâtta oturulur, 3. rekâtta sûreden sonra eller kaldırılıp tekbir alınır ve kunut duaları okunur.","Vitir, yatsı farzından ve son sünnetten sonra kılınır."]]];
+function buildNamaz(){if(lvl<2){$("p3b").innerHTML='<div class="card pad"><h2>🔒 Namaz bölümü kilitli</h2><div class="st" style="font-size:14px">Bu bölüm 150 TL ve üzeri destekçilere açılır.</div></div>';return}
+$("p3b").innerHTML='<div class="card pad"><b>Namaza hazırlık</b><div class="st" style="font-size:14px">Abdest al, temiz elbise ve temiz bir yerde kıbleye dön, niyet et. Anlatım Hanefî mezhebine göredir; Diyanet kaynaklarıyla karşılaştır. Çizimler sadeleştirilmiş şekillerdir.</div></div>'+NMZ.map((p,i)=>`<details class="card pz"${i?"":" open"}><summary><b>${X(p[0])}</b><span>${X("{n} rekât").replace("{n}",p[1])}</span></summary><div class="pzb">${p[2].map(k=>`<div class="kz"><b>${k[0]}</b><div class="strip">${seq(k[1],k[2]).map(x=>x[0]==="#"?`<div class="dv">${X("{n}. rekât").replace("{n}",x[1])}</div>`:fig(x[0],x[1])).join("")}</div></div>`).join("")}<ul>${p[3].map(t=>`<li>${t}</li>`).join("")}</ul></div></details>`).join("")}
+function sub(n){[1,2,3,4,5].forEach(i=>{$("p3"+"abcde"[i-1]).hidden=n!==i;$("st"+i).classList.toggle("on",n===i)})}
+$("st1").onclick=()=>sub(1);$("st2").onclick=()=>sub(2);$("st3").onclick=()=>sub(3);$("st4").onclick=()=>sub(4);$("st5").onclick=()=>{sub(5);kOpen()};
 function nextQ(){if(!qs.length)qs=SORULAR.map((_,i)=>i).sort(()=>Math.random()-.5);const q=SORULAR[qs.pop()],o=[[q[1],1],[q[2],0],[q[3],0]].sort(()=>Math.random()-.5);
 $("qt").textContent=q[0];$("qo").innerHTML=o.map(x=>`<button class="op" data-c="${x[1]}">${x[0]}</button>`).join("");delete $("qo").dataset.l;$("qs").textContent="Doğru: "+skD+" / "+skT}
 $("qo").onclick=e=>{const b=e.target.closest(".op");if(!b||$("qo").dataset.l)return;$("qo").dataset.l=1;skT++;const ok=b.dataset.c==="1";
@@ -227,7 +364,7 @@ if(ok){skD++;b.classList.add("ok")}else{b.classList.add("no");$("qo").querySelec
 $("qs").textContent=(ok?"Doğru! ":"Yanlış. ")+"Doğru: "+skD+" / "+skT;setTimeout(nextQ,ok?1500:2600)};
 $("nc").onclick=showCams;
 const LN=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
-const chan=()=>snd==="ezan"&&EZAN_SES?"vakit_ezan":"vakit_varsayilan";
+const chan=()=>snd==="ezan"&&EZAN_SES&&lvl>=3?"vakit_ezan":"vakit_varsayilan";
 async function mkCh(L){
 try{await L.createChannel({id:"vakit_varsayilan",name:"Namaz vakitleri",importance:4,vibration:true})}catch(e){}
 if(EZAN_SES){try{await L.createChannel({id:"vakit_ezan",name:"Namaz vakitleri (ezan sesi)",importance:4,vibration:true,sound:"ezan.ogg"})}catch(e){}}}
@@ -236,14 +373,14 @@ const L=LN();if(!L){say("Bildirimler yalnızca telefondaki uygulamada çalışı
 try{
 const p=await L.requestPermissions();if(p.display!=="granted"){say("Bildirim izni verilmedi. Telefon ayarlarından izin ver.");return}
 await mkCh(L);
-const pend=await L.getPending();if(pend.notifications&&pend.notifications.length)await L.cancel({notifications:pend.notifications});
+const pend=await L.getPending();if(pend.notifications&&pend.notifications.length){const o=pend.notifications.filter(x=>x.id<5000);if(o.length)await L.cancel({notifications:o})}
 const pl=place(),n=new Date(Date.now()+3*36e5),y=n.getUTCFullYear(),m=n.getUTCMonth()+1,dd=n.getUTCDate(),list=[];
 for(let d=0;d<30;d++){
 const day=new Date(Date.UTC(y,m-1,dd+d)),T=calc(day.getUTCFullYear(),day.getUTCMonth()+1,day.getUTCDate(),pl.lat,pl.lng),mid=day.getTime()-3*36e5;
 T.forEach((min,i)=>{const at=mid+min*6e4;if(!on[i]||at<=Date.now()+5000)return;const v=rnd();
 list.push({id:d*10+i+1,title:"Vakit girdi: "+NM[i]+" ("+pl.n+")",body:v.t,largeBody:v.t+"\n— "+v.k,schedule:{at:new Date(at),allowWhileIdle:true},channelId:chan()})})}
 if(list.length)await L.schedule({notifications:list});
-say(list.length+" bildirim planlandı (30 gün). Ses: "+(chan()==="vakit_ezan"?"ezan":"varsayılan")+".")
+say(list.length+" bildirim planlandı (30 gün). Ses: "+(chan()==="vakit_ezan"?"ezan":"varsayılan")+".");planDays()
 }catch(e){say("Planlama hatası: "+(e&&e.message?e.message:e))}}
 $("plan").onclick=plan;
 $("exact").onclick=async()=>{const L=LN();if(!L){say("Bu düğme sadece telefondaki uygulamada çalışır.");return}try{const r=await L.checkExactNotificationSetting();if(r.exact_alarm==="granted"){say("Tam zamanlı uyarı izni zaten verilmiş.")}else{await L.changeExactNotificationSetting()}}catch(e){say("Bu cihazda ek izin gerekmiyor.")}};
@@ -254,12 +391,136 @@ const T=calc(y,m,d,pl.lat,pl.lng),nx=new Date(Date.UTC(y,m-1,d+1)),T2=calc(nx.ge
 const now=n.getUTCHours()*60+n.getUTCMinutes()+n.getUTCSeconds()/60;
 const ni=T.findIndex(x=>x>now),target=ni<0?T2[0]+1440:T[ni];
 const sec=Math.max(0,Math.round((target-now)*60)),h=Math.floor(sec/3600),mi=Math.floor(sec%3600/60),s=sec%60;
-$("nl").textContent=(ni<0?NM[0]:NM[ni])+" vaktine kalan";
+$("nl").textContent=X("{n} vaktine kalan").replace("{n}",X(NM[ni<0?0:ni]));
 $("cd").textContent=[h,mi,s].map(x=>String(x).padStart(2,"0")).join(":");
-$("ns").textContent=pl.n+" · "+f(ni<0?T2[0]:T[ni]);
-$("dt").textContent=n.toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
-$("list").innerHTML=T.map((x,i)=>`<div class="v${i===ni||(ni<0&&i===0)?" next":""}"><span>${NM[i]}</span><b>${f(x)}</b></div>`).join("")}
-render();setInterval(render,1000);showVerse();showCams();buildDg();nextQ();setTimeout(plan,800);
+$("ns").textContent=f(ni<0?T2[0]:T[ni]);$("locn").textContent=pl.n;
+$("dt").textContent=n.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+$("list").innerHTML=T.map((x,i)=>`<div class="v${i===ni||(ni<0&&i===0)?" next":""}"><span>${X(NM[i])}</span><b>${f(x)}</b></div>`).join("")}
+render();setInterval(render,1000);showVerse();showCams();buildDg();nextQ();
+const SU="Fâtiha:7,Bakara:286,Âl-i İmrân:200,Nisâ:176,Mâide:120,En‘âm:165,A‘râf:206,Enfâl:75,Tevbe:129,Yûnus:109,Hûd:123,Yûsuf:111,Ra‘d:43,İbrâhîm:52,Hicr:99,Nahl:128,İsrâ:111,Kehf:110,Meryem:98,Tâhâ:135,Enbiyâ:112,Hac:78,Mü’minûn:118,Nûr:64,Furkân:77,Şuarâ:227,Neml:93,Kasas:88,Ankebût:69,Rûm:60,Lokmân:34,Secde:30,Ahzâb:73,Sebe’:54,Fâtır:45,Yâsîn:83,Sâffât:182,Sâd:88,Zümer:75,Mü’min:85,Fussılet:54,Şûrâ:53,Zuhruf:89,Duhân:59,Câsiye:37,Ahkâf:35,Muhammed:38,Fetih:29,Hucurât:18,Kâf:45,Zâriyât:60,Tûr:49,Necm:62,Kamer:55,Rahmân:78,Vâkıa:96,Hadîd:29,Mücâdele:22,Haşr:24,Mümtehine:13,Saff:14,Cuma:11,Münâfikûn:11,Tegâbün:18,Talâk:12,Tahrîm:12,Mülk:30,Kalem:52,Hâkka:52,Meâric:44,Nûh:28,Cin:28,Müzzemmil:20,Müddessir:56,Kıyâme:40,İnsan:31,Mürselât:50,Nebe’:40,Nâziât:46,Abese:42,Tekvîr:29,İnfitâr:19,Mutaffifîn:36,İnşikâk:25,Bürûc:22,Târık:17,A‘lâ:19,Gâşiye:26,Fecr:30,Beled:20,Şems:15,Leyl:21,Duhâ:11,İnşirâh:8,Tîn:8,Alak:19,Kadir:5,Beyyine:8,Zilzâl:8,Âdiyât:11,Kâria:11,Tekâsür:8,Asr:3,Hümeze:9,Fîl:5,Kureyş:4,Mâûn:7,Kevser:3,Kâfirûn:6,Nasr:3,Tebbet:5,İhlâs:4,Felak:5,Nâs:6".split(",").map(x=>{const p=x.split(":");return[p[0],+p[1]]});
+const CZ=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+let kz={s:1,a:1,bm:[],g:10,d:{}};try{Object.assign(kz,JSON.parse(localStorage.getItem("kz")||"{}"))}catch(e){}
+const kv=()=>{try{localStorage.setItem("kz",JSON.stringify(kz))}catch(e){}},kurl=(s,a)=>`https://kuran.diyanet.gov.tr/kuran?page=0&mode=kuran-kuran&sure=${s}&ayet=${a}`;
+$("ks").innerHTML=SU.map((x,i)=>`<option value="${i+1}">${i+1}. ${x[0]} (${x[1]})</option>`).join("");
+$("kc").innerHTML=CZ.map((x,i)=>`<option value="${i}">${i+1}. Cüz</option>`).join("");
+function kSet(s,a){if(a<1){s--;if(s<1){s=1;a=1}else a=SU[s-1][1]}else if(a>SU[s-1][1]){s++;if(s>114){s=114;a=SU[113][1]}else a=1}
+kz.s=s;kz.a=a;kv();kOpen(true)}
+let kLoaded="";
+function kOpen(force){$("ks").value=kz.s;$("ka").value=kz.a;const u=kurl(kz.s,kz.a);$("kopen").href=u;$("kinfo").textContent="Kaldığın yer: "+SU[kz.s-1][0]+" suresi, "+kz.a+". ayet";
+if(force||kLoaded!==u){$("kf").src=u;kLoaded=u}kbDraw();hgDraw()}
+function hgDraw(){const t=kz.d[today()]||0,z=sum(zs.h[today()]);$("hg1").textContent=t+" / "+kz.g+" ayet";$("hb1").style.width=Math.min(100,t/kz.g*100)+"%";$("hg2").textContent=z+" / "+zs.g;$("hb2").style.width=Math.min(100,z/zs.g*100)+"%";
+$("kgt").textContent=t+" / "+kz.g;$("kgb").style.width=Math.min(100,t/kz.g*100)+"%";if(document.activeElement!==$("kg"))$("kg").value=kz.g}
+function kbDraw(){$("kbm").innerHTML=kz.bm.length?kz.bm.map((b,i)=>`<div class="er"><span data-go="${i}" style="cursor:pointer">🔖 ${SU[b[0]-1][0]} ${b[1]}</span><span data-rm="${i}" style="cursor:pointer;color:var(--muted)">✕</span></div>`).join(""):'<div class="st">Henüz yer imi yok.</div>'}
+$("kgo").onclick=()=>{const c=CZ[+$("kc").value];kSet(c[0],c[1])};
+$("ks").onchange=()=>kSet(+$("ks").value,1);
+$("ka").onchange=()=>kSet(kz.s,Math.max(1,Math.min(SU[kz.s-1][1],+$("ka").value||1)));
+$("kp").onclick=()=>kSet(kz.s,kz.a-1);$("kn").onclick=()=>kSet(kz.s,kz.a+1);
+$("kd").onclick=()=>{const d=today();kz.d[d]=(kz.d[d]||0)+1;kSet(kz.s,kz.a+1)};
+$("kb").onclick=()=>{if(!kz.bm.some(b=>b[0]===kz.s&&b[1]===kz.a)){kz.bm.push([kz.s,kz.a]);kv()}kbDraw()};
+$("kbm").onclick=e=>{const g=e.target.dataset.go,r=e.target.dataset.rm;if(g!==undefined){const b=kz.bm[+g];kSet(b[0],b[1])}if(r!==undefined){kz.bm.splice(+r,1);kv();kbDraw()}};
+$("kg").onchange=()=>{kz.g=Math.max(1,+$("kg").value||10);kv();hgDraw()};
+document.querySelector(".qa").onclick=e=>{const q=e.target.closest("button");if(!q)return;const k=q.dataset.q;
+if(k==="kuran"){tab(3);sub(5);kOpen()}else if(k==="dua"){tab(3);sub(3)}else if(k==="ogren"){tab(3);sub(1)}else if(k==="zikir")tab(5);else if(k==="takvim")tab(6);else if(k==="destek")tab(4);
+else{$(k==="kible"?"kbcard":"camcard").scrollIntoView({behavior:"smooth"})}};
+$("locb").onclick=()=>tab(2);
+const DUA=[
+["Sabah ve Akşam Duaları",[["Sabah duası","أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ","Asbahnâ ve asbahal mülkü lillâh, vel hamdü lillâh, lâ ilâhe illallâhü vahdehû lâ şerîke leh.","Sabaha erdik, mülk de sabaha erdi; mülk Allah’ındır. Hamd Allah’a mahsustur. Allah’tan başka ilah yoktur, O tektir, ortağı yoktur."],
+["Akşam duası","أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ","Emseynâ ve emsel mülkü lillâh, vel hamdü lillâh, lâ ilâhe illallâhü vahdehû lâ şerîke leh.","Akşama erdik, mülk de akşama erdi; mülk Allah’ındır. Hamd Allah’a mahsustur. Allah’tan başka ilah yoktur, O tektir, ortağı yoktur."],
+["Razı olma duası (sabah ve akşam)","رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ نَبِيًّا","Radıytü billâhi rabbâ ve bil-İslâmi dînâ ve bi-Muhammedin nebiyyâ.","Rab olarak Allah’tan, din olarak İslâm’dan, peygamber olarak Muhammed’den razı oldum."]]],
+["Yemek Duası",[["Yemekten önce","بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ","Bismillâhi ve alâ bereketillâh.","Allah’ın adıyla ve Allah’ın bereketiyle."],
+["Yemekten sonra","الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ","Elhamdü lillâhillezî et‘amenâ ve sekânâ ve cealenâ müslimîn.","Bizi yediren, içiren ve Müslüman kılan Allah’a hamdolsun."]]],
+["Yolculuk Duası",[["Bineğe binerken","سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ","Sübhânellezî sehhara lenâ hâzâ ve mâ kunnâ lehû mukrinîn. Ve innâ ilâ rabbinâ le-munkalibûn.","Bunu bizim hizmetimize veren Allah’ı tenzih ederiz; yoksa biz buna güç yetiremezdik. Şüphesiz biz Rabbimize döneceğiz."]]],
+["Şifa Duaları",[["Hasta için şifa duası","اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ اشْفِ أَنْتَ الشَّافِي لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا","Allâhümme rabben-nâs, ezhibil be’s, işfi enteş-şâfî, lâ şifâe illâ şifâüke, şifâen lâ yügâdiru sekamâ.","Allah’ım! İnsanların Rabbi! Sıkıntıyı gider, şifa ver. Şifa veren sensin; senin şifandan başka şifa yoktur. Hiçbir hastalık bırakmayan bir şifa ver."],
+["Rukye duası","بِسْمِ اللَّهِ أَرْقِيكَ مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ","Bismillâhi erkîke min külli şey’in yü’zîk.","Allah’ın adıyla, sana eziyet veren her şeyden (korunman için) sana dua ederim."]]],
+["Uyku ve Uyanma Duaları",[["Uyurken","بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","Bismikellâhümme emûtü ve ahyâ.","Allah’ım! Senin adınla ölür (uyur) ve dirilirim (uyanırım)."],
+["Uyanınca","الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ","Elhamdü lillâhillezî ahyânâ ba‘de mâ emâtenâ ve ileyhin-nüşûr.","Bizi öldürdükten (uyuttuktan) sonra dirilten Allah’a hamdolsun. Dönüş de O’nadır."]]]];
+function say2(t,l){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l;speechSynthesis.speak(u)}catch(e){}}
+function buildDua(){
+if(lvl<3){$("p3c").innerHTML='<div class="card pad"><h2>🔒 Dualar kilitli</h2><div class="st" style="font-size:14px">Dualar 400 TL seviyesindeki destekçilere açılır.</div></div>';return}
+$("p3c").innerHTML='<div class="card pad"><div class="st" style="font-size:13px">Metinleri Diyanet kaynaklarıyla karşılaştır. Dinleme düğmeleri cihazın ses motorunu kullanır; kıraat değildir.</div></div>'+DUA.map((g,gi)=>`<details class="card pz"${gi?"":" open"}><summary><b>${g[0]}</b><span>${g[1].length}</span></summary><div class="pzb">${g[1].map((d,di)=>`<div class="kz"><b>${d[0]}</b><div class="ar" dir="rtl">${d[1]}</div><div class="st" style="font-size:14px"><i>${d[2]}</i></div><div class="st" style="font-size:14px">${d[3]}</div><div class="btns"><button class="btn o sm2" data-g="${gi}" data-d="${di}" data-m="a">🔊 Arapça</button><button class="btn o sm2" data-g="${gi}" data-d="${di}" data-m="o">🔊 Okunuş</button><button class="btn o sm2" data-g="${gi}" data-d="${di}" data-m="t">🔊 Anlam</button></div></div>`).join("")}</div></details>`).join("");
+$("p3c").onclick=e=>{const b=e.target.closest("button[data-g]");if(!b)return;const d=DUA[+b.dataset.g][1][+b.dataset.d],m=b.dataset.m;m==="a"?say2(d[1],"ar-SA"):say2(m==="o"?d[2]:d[3],"tr-TR")}}
+let hd=null;
+function drawKb(){const pl=place(),dl=39.8262-pl.lng,b=fix(at2(sin(dl)*cos(21.4225),cos(pl.lat)*sin(21.4225)-sin(pl.lat)*cos(21.4225)*cos(dl)),360);
+$("qm").setAttribute("transform","rotate("+b+" 60 60)");
+if(hd===null){$("pg").setAttribute("transform","");$("kb1").innerHTML=`<div><b>${X("Kıble")}: ${Math.round(b)}°</b></div><div>Pusula sensörü bekleniyor…</div><div>Telefonu düz tut.</div>`;return}
+$("pg").setAttribute("transform","rotate("+(-hd)+" 60 60)");const d=((b-hd+540)%360)-180,ok=Math.abs(d)<6;
+$("kr").setAttribute("stroke",ok?"#1f9d55":"var(--line)");
+$("kb1").innerHTML=`<div><b>${X("Kıble")}: ${Math.round(b)}°</b></div><div>${ok?"✓ Kıble yönündesin":Math.abs(Math.round(d))+"° "+(d>0?"sağa":"sola")+" dön"}</div><div>Telefon: ${Math.round(hd)}°</div>`}
+function onO(e){let h=null;if(e.webkitCompassHeading!=null)h=e.webkitCompassHeading;else if(e.alpha!=null&&(e.absolute||e.type==="deviceorientationabsolute"))h=fix(360-e.alpha,360);if(h!==null){hd=h;drawKb()}}
+addEventListener("deviceorientationabsolute",onO,true);addEventListener("deviceorientation",onO,true);setInterval(drawKb,1000);
+const ZL=[["Sübhânallah",33],["Elhamdülillah",33],["Allâhü ekber",34],["Lâ ilâhe illallah",100],["Estağfirullah",100],["Salavat",100],["Serbest",0]];
+let zs={i:0,c:{},g:100,v:1,h:{}};try{Object.assign(zs,JSON.parse(localStorage.getItem("zk")||"{}"))}catch(e){}
+const zsave=()=>{try{localStorage.setItem("zk",JSON.stringify(zs))}catch(e){}},today=()=>new Date(Date.now()+3*36e5).toISOString().slice(0,10),sum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
+function zkDraw(){const z=ZL[zs.i],c=zs.c[z[0]]||0,t=z[1];
+$("zl").innerHTML=ZL.map((x,i)=>`<button data-i="${i}" class="${i===zs.i?"on":""}">${x[0]}${x[1]?" · "+x[1]:""}</button>`).join("");
+$("zc").textContent=t?(c&&c%t===0?t:c%t):c;$("zt").textContent=t?"/ "+t+" · "+X("Tur")+": "+Math.floor(c/t):z[0];
+const tot=sum(zs.h[today()]);if(document.activeElement!==$("zg"))$("zg").value=zs.g;$("zgt").textContent=tot+" / "+zs.g;$("zbar").style.width=Math.min(100,tot/zs.g*100)+"%";
+const ks=Object.keys(zs.h).sort().reverse().slice(0,7),mx=Math.max(1,...ks.map(k=>sum(zs.h[k])));
+$("zh").innerHTML=ks.length?ks.map(k=>`<div class="zr"><span>${new Date(k+"T12:00:00Z").toLocaleDateString(LOC(),{day:"numeric",month:"short",weekday:"short",timeZone:"UTC"})}</span><div class="bar"><i style="width:${sum(zs.h[k])/mx*100}%"></i></div><b>${sum(zs.h[k])}</b></div>`).join(""):'<div class="st">Henüz kayıt yok.</div>'}
+$("zb").onclick=()=>{setTimeout(hgDraw,0);const z=ZL[zs.i],n=z[0],d=today();zs.c[n]=(zs.c[n]||0)+1;zs.h[d]=zs.h[d]||{};zs.h[d][n]=(zs.h[d][n]||0)+1;
+if(zs.v&&navigator.vibrate)navigator.vibrate(z[1]&&zs.c[n]%z[1]===0?[80,50,80,50,160]:18);zsave();zkDraw()};
+$("zl").onclick=e=>{const b=e.target.closest("button[data-i]");if(b){zs.i=+b.dataset.i;zsave();zkDraw()}};
+$("zr").onclick=()=>{zs.c[ZL[zs.i][0]]=0;zsave();zkDraw()};
+$("zv").checked=!!zs.v;$("zv").onchange=()=>{zs.v=$("zv").checked?1:0;zsave();if(zs.v&&navigator.vibrate)navigator.vibrate(30)};
+$("zg").onchange=()=>{zs.g=Math.max(1,+$("zg").value||100);zsave();zkDraw()};
+const TAR=[
+["Hz. Muhammed’in Hayatı","Muhammed",[["~570","Mekke’de doğdu (Fil Yılı olarak anılır). Babası Abdullah doğumundan önce vefat etti."],["~595","Hz. Hatice ile evlendi."],["~610","Hira Mağarası’nda ilk vahiy geldi (40 yaşında)."],["~613","Gizli davet döneminden sonra açık davet başladı."],["622","Medine’ye Hicret. Hicrî takvim bu olayı esas alır."],["624","Bedir Savaşı."],["628","Hudeybiye Antlaşması."],["630","Mekke’nin fethi."],["632","Veda Haccı; ardından Medine’de vefat etti."]]],
+["Dört Halife Dönemi","Hulefâ-yi Râşidîn",[["632–634","Hz. Ebû Bekir"],["634–644","Hz. Ömer: fetihler genişledi."],["644–656","Hz. Osman: Kur’an’ın mushaf olarak çoğaltılması."],["656–661","Hz. Ali"]]],
+["Emevîler ve Abbâsîler","Emevîler",[["661–750","Emevîler (merkez Şam). 711’de İber Yarımadası’na geçildi."],["750–1258","Abbâsîler (merkez Bağdat): bilim ve kültürün geliştiği dönem. 1258’de Moğollar Bağdat’ı ele geçirdi."]]],
+["Selçuklular ve Osmanlılar","Osmanlı İmparatorluğu",[["1071","Malazgirt Zaferi: Anadolu’nun kapıları Türklere açıldı."],["1299","Osmanlı Devleti’nin kuruluşu (geleneksel tarih)."],["1453","İstanbul’un fethi."],["1922","Saltanat kaldırıldı."],["1924","Halifelik kaldırıldı."]]]];
+function buildTar(){
+if(lvl<3){$("p3d").innerHTML='<div class="card pad"><h2>🔒 İslam Tarihi kilitli</h2><div class="st" style="font-size:14px">İslam Tarihi 400 TL seviyesindeki destekçilere açılır.</div></div>';return}
+$("p3d").innerHTML='<div class="card pad"><div class="st" style="font-size:13px">Tarihler yaklaşıktır. Ayrıntı için Vikipedi bağlantılarına bak.</div></div>'+TAR.map((c,i)=>`<details class="card pz"${i?"":" open"}><summary><b>${c[0]}</b><span>${c[2][0][0]}</span></summary><div class="pzb">${c[2].map(x=>`<div class="er"><b style="white-space:nowrap">${x[0]}</b><span style="text-align:right">${x[1]}</span></div>`).join("")}<div class="st">Kaynak: <a href="https://tr.wikipedia.org/w/index.php?search=${encodeURIComponent(c[1])}" target="_blank" rel="noopener" style="color:var(--accent)">Vikipedi</a></div></div></details>`).join("")}
+function hij3(t){const p=HF.formatToParts(new Date(t)),g=k=>+p.find(x=>x.type===k).value;return[g("month"),g("day"),g("year")]}
+const hs=t=>hij3(t-hof*864e5),tnow=()=>{const n=new Date(Date.now()+3*36e5);return[n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()]};
+let cmo=null,gb=1;try{gb=+(localStorage.getItem("gb")||"1")}catch(e){}
+function ramad(){const[y,m,d]=tnow(),b=Date.UTC(y,m,d,12);for(let i=-30;i<400;i++){const t=b+i*864e5,h=hs(t);if(h[0]===9&&h[1]===1)return t}return null}
+const dfm=(t,o)=>new Date(t).toLocaleDateString(LOC(),Object.assign({timeZone:"UTC"},o));
+function tkDraw(){
+if(!HF){$("tk1").textContent="Takvim bilgisi bu cihazda yok.";return}
+const[ty,tm,d0]=tnow(),noon=Date.UTC(ty,tm,d0,12),pl=place();if(!cmo)cmo=[ty,tm];
+const h=hs(noon),T0=calc(ty,tm+1,d0,pl.lat,pl.lng);
+$("tk1").innerHTML=`<div><b>${dfm(noon,{day:"numeric",month:"long",year:"numeric",weekday:"long"})}</b></div><div>${h[1]} ${ayn(h[0])} ${h[2]}</div><div class="st" style="margin:6px 0 0">${X("Sahur (imsak)")}: <b>${f(T0[0])}</b> · ${X("İftar")}: <b>${f(T0[4])}</b></div>`;
+const[cy,cm]=cmo,first=Date.UTC(cy,cm,1,12),off=(new Date(first).getUTCDay()+6)%7,dim=new Date(Date.UTC(cy,cm+1,0)).getUTCDate();
+const m1=hs(first)[0],m2=hs(Date.UTC(cy,cm,dim,12))[0];
+$("ct").textContent=dfm(first,{month:"long",year:"numeric"})+" · "+ayn(m1)+(m2!==m1?"–"+ayn(m2):"")+" "+hs(first)[2];
+const ev=new Set(dgL.map(o=>Math.floor(o.t/864e5)));
+let g=[0,1,2,3,4,5,6].map(i=>`<div class="h">${dfm(Date.UTC(2024,0,1+i),{weekday:"short"})}</div>`).join("")+"<div></div>".repeat(off);
+for(let d=1;d<=dim;d++){const t=Date.UTC(cy,cm,d,12);g+=`<div class="${cy===ty&&cm===tm&&d===d0?"td":""} ${ev.has(Math.floor(t/864e5))?"ev":""}">${d}<small>${hs(t)[1]}</small></div>`}
+$("cg").innerHTML=g;
+const row=o=>`<div class="er"><div><b>${X(o.n)}</b><small>${X("Hicrî:")} ${o.h} ${ayn(o.m)}</small></div><div style="text-align:right">${dfm(o.t,{day:"numeric",month:"long",year:"numeric"})}<small>${o.i===0?X("bugün"):o.i+" "+X("gün")}</small></div></div>`;
+$("tkd").innerHTML=dgL.filter(o=>/Kandil|Kadir/.test(o.n)).map(row).join("");
+$("tmb").innerHTML=dgL.filter(o=>!/Kandil|Kadir/.test(o.n)).map(row).join("");
+const st=ramad();let r="";
+if(st)for(let i=0;i<30;i++){const t=st+i*864e5;if(hs(t)[0]!==9)break;const dt=new Date(t),T=calc(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate(),pl.lat,pl.lng);
+r+=`<div class="er${t===noon?" td2":""}"><span>${i+1}. · ${dfm(t,{day:"numeric",month:"short"})}</span><span>${X("Sahur")} <b>${f(T[0])}</b> · ${X("İftar")} <b>${f(T[4])}</b></span></div>`}
+$("trm").innerHTML=r}
+$("cp").onclick=()=>{cmo=cmo[1]===0?[cmo[0]-1,11]:[cmo[0],cmo[1]-1];tkDraw()};
+$("cn").onclick=()=>{cmo=cmo[1]===11?[cmo[0]+1,0]:[cmo[0],cmo[1]+1];tkDraw()};
+$("tnb").checked=!!gb;
+$("tnb").onchange=()=>{gb=$("tnb").checked?1:0;try{localStorage.setItem("gb",gb)}catch(e){}planDays()};
+async function planDays(){const L=LN();if(!L)return;
+try{const pend=await L.getPending(),old=(pend.notifications||[]).filter(x=>x.id>=5000&&x.id<9000);if(old.length)await L.cancel({notifications:old});
+if(!gb){$("tns").textContent="";return}
+await mkCh(L);const list=[],now=Date.now();
+dgL.forEach((o,k)=>{const dt=new Date(o.t);[[-1,20,"Yarın"],[0,8,"Bugün"]].forEach((w,j)=>{const at=Date.UTC(dt.getUTCFullYear(),dt.getUTCMonth(),dt.getUTCDate()+w[0],w[1])-3*36e5;
+if(at>now+5000)list.push({id:5000+k*2+j,title:w[2]+": "+X(o.n),body:X("Hicrî:")+" "+o.h+" "+ayn(o.m),schedule:{at:new Date(at),allowWhileIdle:true},channelId:"vakit_varsayilan"})})});
+if(list.length)await L.schedule({notifications:list});$("tns").textContent=list.length+" önemli gün bildirimi planlandı."}catch(e){$("tns").textContent="Hata: "+(e&&e.message?e.message:e)}}
+function gate(){const l2=lvl>=2,l3=lvl>=3,ok=EZAN_SES&&l3;
+$("p3lock").hidden=true;$("p3open").hidden=false;$("qwrap").hidden=!l3;$("qlock").hidden=l3;
+$("snd").querySelector('option[value="ezan"]').disabled=!ok;
+if(!ok&&snd==="ezan"){snd="varsayilan";save()}
+$("snd").value=snd;$("sndn").textContent=!l3?X("Ezan sesi 3. seviye destekçilere açıktır."):(!EZAN_SES?X("Ezan sesi dosyası eklenmemiş."):"");
+$("lv").textContent=X("Seviyen")+": "+lvl;buildDua();buildTar();buildNamaz()}
+$("kodb").onclick=()=>{const k=kodDogrula($("kod").value);if(!k){$("kodm").textContent=X("Kod geçersiz.");return}
+lvl=Math.max(lvl,k);try{localStorage.setItem("lvl",lvl)}catch(e){}$("kodm").textContent=X("Kod kabul edildi!");$("kod").value="";gate();sub(lvl>=3?1:2)};
+$("golock").onclick=()=>tab(4);
+function applyLang(){const h=document.documentElement;h.lang=lang;h.dir=lang==="ar"?"rtl":"ltr";
+const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+while(n=w.nextNode()){if(n.parentNode.closest("script,style"))continue;if(!orig.has(n)){if(!LM[n.nodeValue.trim()])continue;orig.set(n,n.nodeValue)}const t=orig.get(n),k=t.trim();n.nodeValue=t.replace(k,X(k))}
+$("cs").placeholder=X("Şehir ara (örn. Mersin)");buildVk();buildNamaz();selTxt();buildDg();render();gate();drawKb();zkDraw();tkDraw()}
+$("lng").value=lang;$("lng").onchange=()=>{lang=$("lng").value;try{localStorage.setItem("lang",lang)}catch(e){}applyLang()};
+gate();sub(5);applyLang();hgDraw();setTimeout(plan,800);
 </script>
 </body>
 </html>
